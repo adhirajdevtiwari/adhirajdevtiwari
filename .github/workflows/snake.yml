@@ -12,8 +12,16 @@ jobs:
         with:
           github_user_name: ${{ github.repository_owner }}
           outputs: |
-            dist/github-contribution-grid-snake.svg?color_snake=000000&color_dots=ebebeb,c9c9c9,a0a0a0,707070,303030
-            dist/github-contribution-grid-snake-dark.svg?color_snake=ffffff&color_dots=161616,2e2e2e,555555,8a8a8a,d0d0d0
+            dist/github-contribution-grid-snake.svg?color_snake=ffffff&color_dots=1c1c1c,3a3a3a,6a6a6a,9a9a9a,d0d0d0
+      - name: Black background
+        run: |
+          python3 - <<'PY'
+          p = "dist/github-contribution-grid-snake.svg"
+          s = open(p).read()
+          i = s.index(">", s.index("<svg")) + 1
+          s = s[:i] + '<rect x="-2000" y="-2000" width="6000" height="6000" fill="#000000"/>' + s[i:]
+          open(p, "w").write(s)
+          PY
       - uses: crazy-max/ghaction-github-pages@v3.1.0
         with:
           target_branch: output
