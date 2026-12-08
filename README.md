@@ -19,15 +19,15 @@
 Hello there! I'm **Adhiraj Tiwari**, a B.Tech student at MAIT, Delhi. I build full-stack apps and LLM-based tools, practise DSA, and send fixes to open-source projects. Currently looking for SDE roles.
 
 <p align="center">
-🎓 B.Tech at MAIT, Delhi<br/>
-🏆 Flipkart GRID semifinalist<br/>
-🥇 2 hackathon wins, 2 runner-up finishes<br/>
-🧩 500+ DSA problems solved<br/>
-🔧 8 open-source PRs merged
+B.Tech at MAIT, Delhi<br/>
+Flipkart GRID semifinalist<br/>
+2 hackathon wins, 2 runner-up finishes<br/>
+500+ DSA problems solved<br/>
+8 open-source PRs merged
 </p>
 
 </td>
-<td align="right"><img src="assets/about.svg" width="340" alt="" /></td>
+<td align="right"><img src="assets/about.svg" width="260" alt="" /></td>
 </tr>
 </table>
 
@@ -70,10 +70,7 @@ Hello there! I'm **Adhiraj Tiwari**, a B.Tech student at MAIT, Delhi. I build fu
 <p align="center"><img src="assets/activity.svg" width="100%" alt="contribution graph" /></p>
 
 <p align="center">
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/adhirajdevtiwari/adhirajdevtiwari/output/github-contribution-grid-snake-dark.svg" />
-  <img alt="snake" src="https://raw.githubusercontent.com/adhirajdevtiwari/adhirajdevtiwari/output/github-contribution-grid-snake.svg" />
-</picture>
+<img alt="snake" src="https://raw.githubusercontent.com/adhirajdevtiwari/adhirajdevtiwari/output/github-contribution-grid-snake.svg" />
 </p>
 
 <h2 align="center">Projects</h2>
