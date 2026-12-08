@@ -27,7 +27,7 @@ Flipkart GRID semifinalist<br/>
 </p>
 
 </td>
-<td align="right"><img src="assets/about.svg" width="260" alt="" /></td>
+<td align="right"><img src="assets/1-silversurfer.jpg" width="260" alt="" /></td>
 </tr>
 </table>
 
