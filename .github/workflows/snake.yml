@@ -12,7 +12,7 @@ jobs:
         with:
           github_user_name: ${{ github.repository_owner }}
           outputs: |
-            dist/github-contribution-grid-snake.svg?color_snake=e0e0e0&color_dots=2b2b2b,4a4a4a,707070,9a9a9a,c8c8c8
+            dist/github-contribution-grid-snake.svg?color_snake=000000&color_dots=5a5a5a,8a8a8a,a8a8a8,c8c8c8,e8e8e8
       - name: Black background
         run: |
           python3 - <<'PY'
