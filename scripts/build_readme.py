@@ -7,6 +7,9 @@ current with no manual edits. It refreshes:
   assets/activity.svg   last 30 days of contributions as a line chart
   assets/stats.svg      repositories, stars, followers, contributions
   assets/streak.svg     current and longest contribution streak
+  assets/stats-card.svg the profile's GitHub stats card, with the rank ring
+  assets/streak-card.svg total contributions, current and longest streak, side by side
+  assets/heatmap.svg    a year of contribution days as a heat strip
   assets/typing.svg     animated banner line with the live PR count
   assets/click-me.svg   the button that opens the black-hole page
   README.md             sections between the <!-- name:start/end --> markers
@@ -121,6 +124,51 @@ def fetch_merged_pulls() -> list[dict]:
     return pulls
 
 
+def fetch_extras() -> dict:
+    """This year's commits and issues, and the repositories contributed to.
+
+    Best effort: a schema change or a rate limit leaves the cards at zero instead of failing the refresh.
+    """
+    now = datetime.now(timezone.utc)
+    query = """
+    query ($login: String!, $from: DateTime!, $to: DateTime!) {
+      user(login: $login) {
+        year: contributionsCollection(from: $from, to: $to) {
+          totalCommitContributions
+          totalIssueContributions
+        }
+        contributionsCollection {
+          repositoriesContributedTo(first: 1, includeUserRepositories: true) { totalCount }
+        }
+      }
+    }
+    """
+    try:
+        data = _request(
+            f"{API}/graphql",
+            method="POST",
+            payload={
+                "query": query,
+                "variables": {
+                    "login": LOGIN,
+                    "from": f"{now.year}-01-01T00:00:00Z",
+                    "to": now.strftime("%Y-%m-%dT%H:%M:%SZ"),
+                },
+            },
+        )
+        user = data["data"]["user"]
+        return {
+            "commits": int(user["year"]["totalCommitContributions"]),
+            "issues": int(user["year"]["totalIssueContributions"]),
+            "contributedTo": int(
+                user["contributionsCollection"]["repositoriesContributedTo"]["totalCount"]
+            ),
+        }
+    except Exception as exc:  # pragma: no cover - network path
+        print(f"extra stats unavailable: {exc}", file=sys.stderr)
+        return {}
+
+
 # ------------------------------------------------------------------------- data
 
 
@@ -149,6 +197,36 @@ def streaks(days: list[tuple[date, int]]) -> tuple[int, int]:
             break
         current += 1
     return current, longest
+
+
+def streak_windows(
+    days: list[tuple[date, int]]
+) -> tuple[tuple[int, date, date], tuple[int, date, date]]:
+    """(current, first day, last day) and (longest, first day, last day) of the contribution runs."""
+    today = datetime.now(timezone.utc).date()
+    window = [(day, count) for day, count in days if day <= today]
+    current = 0
+    current_start = current_end = today
+    for day, count in reversed(window):
+        if not count:
+            break
+        if current == 0:
+            current_end = day
+        current_start = day
+        current += 1
+    longest = run = 0
+    longest_start = longest_end = today
+    run_start = today
+    for day, count in window:
+        if count:
+            if run == 0:
+                run_start = day
+            run += 1
+            if run > longest:
+                longest, longest_start, longest_end = run, run_start, day
+        else:
+            run = 0
+    return (current, current_start, current_end), (longest, longest_start, longest_end)
 
 
 # ---------------------------------------------------------------------- drawing
@@ -241,6 +319,167 @@ def stat_card(title: str, rows: list[tuple[str, str]]) -> str:
             f'<text x="{width - 24}" y="{y}" text-anchor="end" font-family="{MONO}" '
             f'font-size="12" fill="{TEXT}">{escape(value)}</text>'
         )
+    parts.append("</svg>")
+    return "\n".join(parts)
+
+
+ICONS = {
+    "star": '<path d="M5 0.6 6.4 3.6 9.7 4 7.3 6.4 7.9 9.7 5 8.1 2.1 9.7 2.7 6.4 0.3 4 3.6 3.6Z"/>',
+    "commits": '<circle cx="5" cy="5" r="3.4"/><path d="M5 0.4v1.4M5 8.2v1.4"/>',
+    "prs": '<circle cx="2.4" cy="2.4" r="1.6"/><circle cx="2.4" cy="7.6" r="1.6"/>'
+    '<path d="M2.4 4v2"/><circle cx="7.6" cy="7.6" r="1.6"/><path d="M7.6 6V3.2a1.6 1.6 0 0 0-1.6-1.6H4.4"/>',
+    "issues": '<circle cx="5" cy="5" r="4.2"/><path d="M5 4.2v3.1"/><circle cx="5" cy="2.6" r="0.55" fill="currentColor"/>',
+    "repos": '<rect x="1.2" y="1.2" width="7.6" height="7.6" rx="1"/><path d="M3.4 3.6h3.2M3.4 6.4h3.2"/>',
+}
+
+ROW_ICONS = ["star", "commits", "prs", "issues", "repos"]
+
+
+def rank_letter(contributions: int) -> str:
+    """The letter in the rank ring: a fixed ladder over the year's contributions."""
+    for threshold, letter in ((1200, "S"), (700, "A"), (400, "B+"), (250, "B"), (120, "C+"), (60, "C"), (20, "D+")):
+        if contributions >= threshold:
+            return letter
+    return "D"
+
+
+def _ring(cx: float, cy: float, radius: float, width: float, progress: float) -> str:
+    """A ring: a dark track with a white arc from the top, clockwise, for `progress` of the circle."""
+    import math
+
+    circumference = 2 * math.pi * radius
+    filled = max(0.0, min(1.0, progress)) * circumference
+    return (
+        f'<circle cx="{cx}" cy="{cy}" r="{radius}" fill="none" stroke="{GRID}" stroke-width="{width}"/>'
+        f'<circle cx="{cx}" cy="{cy}" r="{radius}" fill="none" stroke="{TEXT}" stroke-width="{width}" '
+        f'stroke-linecap="round" stroke-dasharray="{filled:.1f} {circumference - filled:.1f}" '
+        f'transform="rotate(-90 {cx} {cy})"/>'
+    )
+
+
+def stats_card_svg(rows: list[tuple[str, str]], rank: str, contributions: int) -> str:
+    """The stats card: five labelled rows on the left, the rank ring on the right."""
+    width, height = 350, 140
+    parts = [
+        f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {width} {height}" '
+        f'width="{width}" height="{height}">',
+        f'<rect x="0.75" y="0.75" width="{width - 1.5}" height="{height - 1.5}" rx="8" '
+        f'fill="{BG}" stroke="{BORDER}" stroke-width="1.5"/>',
+        f'<text x="16" y="26" font-family="{MONO}" font-size="11.5" font-weight="600" '
+        f'fill="{TEXT}">{escape(LOGIN)}\'s GitHub Stats</text>',
+    ]
+    for index, (label, value) in enumerate(rows):
+        y = 48 + index * 17
+        icon = ICONS[ROW_ICONS[index % len(ROW_ICONS)]]
+        parts.append(
+            f'<g transform="translate(16 {y - 8})" fill="none" stroke="{MUTED}" '
+            f'stroke-width="1.1" stroke-linejoin="round" stroke-linecap="round" '
+            f'color="{MUTED}">{icon}</g>'
+        )
+        parts.append(
+            f'<text x="32" y="{y}" font-family="{MONO}" font-size="8.5" fill="{MUTED}">'
+            f'{escape(label)}:</text>'
+            f'<text x="200" y="{y}" text-anchor="end" font-family="{MONO}" font-size="8.5" '
+            f'fill="{TEXT}">{escape(value)}</text>'
+        )
+    parts.append(_ring(300, 70, 37, 8, 0.1 + min(0.5, contributions / 1500)))
+    parts.append(
+        f'<text x="300" y="76" text-anchor="middle" font-family="{MONO}" font-size="17" '
+        f'font-weight="700" fill="{TEXT}">{escape(rank)}</text>'
+    )
+    parts.append("</svg>")
+    return "\n".join(parts)
+
+
+def streak_card_svg(
+    total: str,
+    total_range: str,
+    current: str,
+    current_range: str,
+    longest: str,
+    longest_range: str,
+) -> str:
+    """Total contributions, current streak (with its ring) and longest streak, in three boxes."""
+    width, height = 350, 140
+    centres = (58.3, 175.0, 291.7)
+    parts = [
+        f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {width} {height}" '
+        f'width="{width}" height="{height}">',
+        f'<rect x="0.75" y="0.75" width="{width - 1.5}" height="{height - 1.5}" rx="8" '
+        f'fill="{BG}" stroke="{BORDER}" stroke-width="1.5"/>',
+    ]
+    for x in (width / 3, width * 2 / 3):
+        parts.append(f'<line x1="{x:.1f}" x2="{x:.1f}" y1="12" y2="{height - 12}" stroke="{GRID}"/>')
+    parts.append(
+        f'<text x="{centres[0]}" y="58" text-anchor="middle" font-family="{MONO}" '
+        f'font-size="20" font-weight="700" fill="{TEXT}">{escape(total)}</text>'
+        f'<text x="{centres[0]}" y="80" text-anchor="middle" font-family="{MONO}" '
+        f'font-size="9" fill="{TEXT}">Total Contributions</text>'
+        f'<text x="{centres[0]}" y="96" text-anchor="middle" font-family="{MONO}" '
+        f'font-size="8" fill="{FAINT}">{escape(total_range)}</text>'
+    )
+    parts.append(_ring(centres[1], 48, 21, 5, 0.7))
+    parts.append(
+        f'<path transform="translate({centres[1]} 24)" d="M0,-6.5 C3.8,-2.8 4.4,1.4 0,4.4 '
+        f'C-4.4,1.4 -3.8,-2.8 0,-6.5Z" fill="{TEXT}" stroke="{BG}" stroke-width="1.3"/>'
+    )
+    parts.append(
+        f'<text x="{centres[1]}" y="52.5" text-anchor="middle" font-family="{MONO}" '
+        f'font-size="12" font-weight="700" fill="{TEXT}">{escape(current)}</text>'
+        f'<text x="{centres[1]}" y="84" text-anchor="middle" font-family="{MONO}" '
+        f'font-size="9" fill="{TEXT}">Current Streak</text>'
+        f'<text x="{centres[1]}" y="100" text-anchor="middle" font-family="{MONO}" '
+        f'font-size="8" fill="{FAINT}">{escape(current_range)}</text>'
+    )
+    parts.append(
+        f'<text x="{centres[2]}" y="58" text-anchor="middle" font-family="{MONO}" '
+        f'font-size="20" font-weight="700" fill="{TEXT}">{escape(longest)}</text>'
+        f'<text x="{centres[2]}" y="80" text-anchor="middle" font-family="{MONO}" '
+        f'font-size="9" fill="{TEXT}">Longest Streak</text>'
+        f'<text x="{centres[2]}" y="96" text-anchor="middle" font-family="{MONO}" '
+        f'font-size="8" fill="{FAINT}">{escape(longest_range)}</text>'
+    )
+    parts.append("</svg>")
+    return "\n".join(parts)
+
+
+def heatmap_svg(days: list[tuple[date, int]]) -> str:
+    """A year of contribution days as a grey heat strip, one column per week."""
+    cell, gap = 9, 3
+    pitch = cell + gap
+    columns = (len(days) + 6) // 7 if days else 1
+    width = 712
+    height = 8 + 7 * pitch + 22
+    left = (width - (columns * pitch - gap)) / 2
+    levels = ((0, "#151515"), (2, "#3a3a3a"), (4, "#5f5f5f"), (7, "#8f8f8f"), (10**9, "#d0d0d0"))
+    parts = [
+        f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {width} {height}" '
+        f'width="{width}" height="{height}">',
+    ]
+    if days:
+        first = days[0][0]
+        for index, (day, count) in enumerate(days):
+            column = (index + first.weekday()) // 7
+            row = (index + first.weekday()) % 7
+            colour = next(shade for ceiling, shade in levels if count <= ceiling)
+            parts.append(
+                f'<rect x="{left + column * pitch:.1f}" y="{8 + row * pitch:.1f}" width="{cell}" '
+                f'height="{cell}" rx="2" fill="{colour}"/>'
+            )
+    legend_y = 8 + 7 * pitch + 6
+    parts.append(
+        f'<text x="{left:.1f}" y="{legend_y + 7}" font-family="{MONO}" font-size="8" '
+        f'fill="{FAINT}">Less</text>'
+    )
+    for index, (_, shade) in enumerate(levels):
+        parts.append(
+            f'<rect x="{left + 26 + index * pitch:.1f}" y="{legend_y}" width="{cell}" '
+            f'height="{cell}" rx="2" fill="{shade}"/>'
+        )
+    parts.append(
+        f'<text x="{left + 26 + len(levels) * pitch + 4:.1f}" y="{legend_y + 7}" '
+        f'font-family="{MONO}" font-size="8" fill="{FAINT}">More</text>'
+    )
     parts.append("</svg>")
     return "\n".join(parts)
 
@@ -405,8 +644,10 @@ def main() -> int:
     contributions = int(
         profile["contributionsCollection"]["contributionCalendar"]["totalContributions"]
     )
-    current, longest = streaks(days)
+    (current, current_start, current_end), (longest, longest_start, longest_end) = streak_windows(days)
+    extras = fetch_extras()
     merged = len(pulls)
+    first_day = days[0][0] if days else datetime.now(timezone.utc).date()
 
     images = {
         "assets/activity.svg": activity_svg(days),
@@ -427,6 +668,26 @@ def main() -> int:
                 ("Merged pull requests", str(merged)),
             ],
         ),
+        "assets/stats-card.svg": stats_card_svg(
+            [
+                ("Total Stars Earned", str(stars)),
+                (f"Total Commits ({datetime.now(timezone.utc).year})", str(extras.get("commits", 0))),
+                ("Total PRs", str(merged)),
+                ("Total Issues", str(extras.get("issues", 0))),
+                ("Contributed to (last year)", str(extras.get("contributedTo", 0))),
+            ],
+            rank_letter(contributions),
+            contributions,
+        ),
+        "assets/streak-card.svg": streak_card_svg(
+            str(contributions),
+            f"{first_day:%b} {first_day.day}, {first_day.year} - Present",
+            str(current),
+            f"{current_start:%b} {current_start.day} - {current_end:%b} {current_end.day}",
+            str(longest),
+            f"{longest_start:%b} {longest_start.day} - {longest_end:%b} {longest_end.day}",
+        ),
+        "assets/heatmap.svg": heatmap_svg(days),
         "assets/typing.svg": typing_svg(
             [
                 "Full-stack apps in JavaScript & Python",
@@ -436,6 +697,10 @@ def main() -> int:
         ),
         "assets/click-me.svg": click_me_svg(),
     }
+    if not extras:
+        # keep the card the page already has rather than publishing zeros
+        images.pop("assets/stats-card.svg", None)
+
     changed = []
     for relative, content in images.items():
         if write_if_changed(ROOT / relative, content):
