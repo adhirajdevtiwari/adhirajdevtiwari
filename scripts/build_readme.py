@@ -307,7 +307,10 @@ def click_me_svg() -> str:
 
 
 def pr_rows(pulls: list[dict], limit: int = PR_LIMIT) -> str:
-    rows = []
+    rows = [
+        "| Project | What I changed | PR |",
+        "|---|---|---|",
+    ]
     for pull in pulls[:limit]:
         owner, name = pull["repository_url"].rsplit("/", 2)[-2:]
         title = pull["title"].replace("|", "\\|").strip()
