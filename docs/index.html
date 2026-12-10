@@ -17,7 +17,10 @@
   }
   * { box-sizing: border-box; }
   html, body { margin: 0; background: var(--bg); color: var(--fg); }
-  body { font-family: var(--mono); min-height: 100vh; overflow-x: hidden; -webkit-font-smoothing: antialiased; }
+  body {
+    font-family: var(--mono); min-height: 100vh; overflow-x: hidden;
+    -webkit-font-smoothing: antialiased;
+  }
   #stars { position: fixed; inset: 0; width: 100%; height: 100%; z-index: 0; }
 
   .bar {
@@ -38,8 +41,8 @@
   #content { min-width: 0; }
   #content section {
     border: 1px solid var(--grid); padding: 22px 24px; margin-bottom: 20px;
-    background: rgba(0, 0, 0, .55); will-change: transform, opacity, filter;
-    transition: transform 1.5s cubic-bezier(.55, -.15, .75, .2), opacity 1.5s ease-in, filter 1.5s ease-in;
+    background: rgba(0, 0, 0, .55); transform-origin: 50% 50%;
+    will-change: transform, opacity;
   }
   #content section h2 {
     margin: 0 0 14px; font-size: 15px; font-weight: 600;
@@ -73,37 +76,34 @@
 
   .hole-wrap { position: relative; }
   .hole {
-    position: sticky; top: 12vh; width: 100%; aspect-ratio: 1 / 1;
-    max-width: 460px; margin: 0 auto; display: grid; place-items: center;
+    position: sticky; top: 10vh; width: 100%; aspect-ratio: 1 / 1;
+    max-width: 500px; margin: 0 auto; display: grid; place-items: center;
   }
-  .disk {
-    position: absolute; inset: -22%; border-radius: 50%;
-    background: conic-gradient(from 0deg, #ffffff, #9a9a9a, #2a2a2a, #d0d0d0, #6a6a6a, #ffffff);
-    filter: blur(16px); opacity: .55;
-    -webkit-mask: radial-gradient(circle, transparent 34%, #000 44%, #000 66%, transparent 74%);
-    mask: radial-gradient(circle, transparent 34%, #000 44%, #000 66%, transparent 74%);
-    animation: spin 14s linear infinite;
-  }
-  .ring {
-    position: absolute; inset: 6%; border-radius: 50%;
-    border: 1px solid rgba(208, 208, 208, .5);
-    box-shadow: 0 0 60px 18px rgba(255, 255, 255, .07), inset 0 0 40px 10px rgba(255, 255, 255, .05);
-  }
-  .core {
-    position: absolute; inset: 12%; border-radius: 50%;
-    background: radial-gradient(circle, #000 0 52%, #0b0b0b 68%, rgba(0,0,0,.85) 82%, transparent 92%);
-  }
-  .hole.active .disk { animation-duration: 1.6s; opacity: .8; }
-  .hole.active .ring { box-shadow: 0 0 110px 40px rgba(255,255,255,.12), inset 0 0 60px 16px rgba(255,255,255,.08); }
+  #hole-canvas { width: 100%; height: 100%; display: block; }
   .hole-note {
-    position: absolute; bottom: -6px; left: 0; right: 0; text-align: center;
+    position: absolute; bottom: -2px; left: 0; right: 0; text-align: center;
     color: var(--faint); font-size: 11px; letter-spacing: .18em; text-transform: uppercase;
+    transition: color .4s ease;
   }
-  @keyframes spin { to { transform: rotate(360deg); } }
+  body.is-swallow .hole-note, body.is-wormhole .hole-note { color: var(--line); }
+
+  body.busy, body.gone { overflow: hidden; }
+  body.busy .controls { opacity: 0; pointer-events: none; }
+  .controls { transition: opacity .35s ease; }
+  body.busy .hole-note { opacity: 0; }
+  .hole { transition: transform .8s cubic-bezier(.35, 0, .2, 1); }
+  #flash {
+    position: fixed; inset: 0; z-index: 6; pointer-events: none;
+    background: #fff; opacity: 0;
+  }
+  #flash.on { animation: flash .9s ease-out forwards; }
+  @keyframes flash {
+    0% { opacity: 0; } 14% { opacity: .62; } 100% { opacity: 0; }
+  }
 
   .controls {
     position: fixed; left: 0; right: 0; bottom: 0; z-index: 4;
-    display: flex; justify-content: center; gap: 14px; padding: 18px;
+    display: flex; justify-content: center; flex-wrap: wrap; gap: 14px; padding: 18px;
     background: linear-gradient(to top, #000 55%, rgba(0,0,0,0));
   }
   button, .button {
@@ -114,18 +114,26 @@
     transition: background .25s ease, color .25s ease, opacity .3s ease;
   }
   button:hover, .button:hover { background: var(--line); color: #000; }
+  button:disabled { opacity: .45; cursor: default; }
   #back, #restore { display: none; }
   body.gone #back, body.gone #restore { display: inline-block; }
   body.gone #swallow { display: none; }
 
   @media (max-width: 860px) {
-    .wrap { grid-template-columns: 1fr; gap: 24px; padding: 20px 20px 150px; }
-    .hole { max-width: 320px; top: 4vh; }
-    .bar { padding: 20px 20px 0; }
+    .wrap { grid-template-columns: 1fr; gap: 0; padding: 14px 16px 150px; }
+    #content { overflow: clip; }
+    .hole-wrap {
+      position: fixed; bottom: 112px; right: 6px; z-index: 5;
+      width: 118px; pointer-events: none;
+    }
+    .hole { position: relative; top: auto; width: 118px; height: 118px; max-width: 118px; margin: 0; }
+    .hole-note { display: none; }
+    .bar { padding: 16px 16px 0; font-size: 11px; }
+    #content section { padding: 18px 16px; }
+    button, .button { padding: 13px 20px; font-size: 12px; letter-spacing: .14em; }
   }
   @media (prefers-reduced-motion: reduce) {
-    .disk { animation: none; }
-    #content section { transition: opacity .4s ease; }
+    #content section { will-change: auto; }
   }
 </style>
 </head>
@@ -139,6 +147,7 @@
 
 <div class="wrap">
   <main id="content">
+
     <section class="banner">
       <img src="assets/banner.svg" alt="Adhiraj Tiwari" />
     </section>
@@ -195,13 +204,11 @@
 <table class="prs"><thead><tr><th>Project</th><th>What I changed</th><th>PR</th></tr></thead><tbody><tr><td><a href="https://github.com/reillywalter/win-dev-doctor">win-dev-doctor</a></td><td>feat(check): add oxlint availability check</td><td><a href="https://github.com/reillywalter/win-dev-doctor/pull/312">#312</a></td></tr><tr><td><a href="https://github.com/reillywalter/win-dev-doctor">win-dev-doctor</a></td><td>feat(checks): add dust availability check</td><td><a href="https://github.com/reillywalter/win-dev-doctor/pull/305">#305</a></td></tr><tr><td><a href="https://github.com/Under-Research-Labs/SNAGLINE">SNAGLINE</a></td><td>fix(meltdown): reject non-integer and non-numeric explicit knobs</td><td><a href="https://github.com/Under-Research-Labs/SNAGLINE/pull/931">#931</a></td></tr><tr><td><a href="https://github.com/reillywalter/win-dev-doctor">win-dev-doctor</a></td><td>feat(checks): add Biome availability checkAdd biome check</td><td><a href="https://github.com/reillywalter/win-dev-doctor/pull/302">#302</a></td></tr><tr><td><a href="https://github.com/reillywalter/win-dev-doctor">win-dev-doctor</a></td><td>feat(check): add sqlite3 CLI availability check</td><td><a href="https://github.com/reillywalter/win-dev-doctor/pull/164">#164</a></td></tr><tr><td><a href="https://github.com/nikhilb2/simple-invoicing-free-gst-billing-software">simple-invoicing-free-gst-billing-software</a></td><td>fix(backend): refuse an empty password when updating an SMTP configuration</td><td><a href="https://github.com/nikhilb2/simple-invoicing-free-gst-billing-software/pull/1458">#1458</a></td></tr><tr><td><a href="https://github.com/opethlike/reefglass-aquarium">reefglass-aquarium</a></td><td>Normalize em dashes and nonbreaking hyphens in animal search (closes #54)</td><td><a href="https://github.com/opethlike/reefglass-aquarium/pull/75">#75</a></td></tr><tr><td><a href="https://github.com/srebughini/JASALI">JASALI</a></td><td>Fix GasMixture with mass fractions (fixes #16)</td><td><a href="https://github.com/srebughini/JASALI/pull/17">#17</a></td></tr></tbody></table>
 <!-- pr-table:end -->
     </section>
-  </main>
+    </main>
 
   <div class="hole-wrap">
     <div class="hole" id="hole">
-      <div class="disk"></div>
-      <div class="ring"></div>
-      <div class="core"></div>
+      <canvas id="hole-canvas" aria-hidden="true"></canvas>
       <div class="hole-note" id="hole-note">event horizon</div>
     </div>
   </div>
@@ -212,117 +219,415 @@
   <a class="button" id="back" href="https://github.com/adhirajdevtiwari">back to my profile</a>
   <button id="restore" type="button">bring it back</button>
 </div>
+<div id="flash" aria-hidden="true"></div>
 
 <script>
 (function () {
-  var canvas = document.getElementById("stars");
-  var ctx = canvas.getContext("2d");
+  var starsC = document.getElementById("stars");
+  var sctx = starsC.getContext("2d");
+  var holeC = document.getElementById("hole-canvas");
+  var hctx = holeC.getContext("2d");
+  var base = document.createElement("canvas");
   var content = document.getElementById("content");
   var hole = document.getElementById("hole");
   var note = document.getElementById("hole-note");
-  var button = document.getElementById("swallow");
-  var restore = document.getElementById("restore");
-  var reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-  var stars = [];
-  var pulled = false;
+  var btnSwallow = document.getElementById("swallow");
+  var btnRestore = document.getElementById("restore");
+  var flash = document.getElementById("flash");
 
-  function size() {
-    var dpr = Math.min(window.devicePixelRatio || 1, 2);
-    canvas.width = window.innerWidth * dpr;
-    canvas.height = window.innerHeight * dpr;
-    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+  var reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  var small = window.innerWidth < 860;
+  var state = "idle";
+  var W = 0, H = 0, HOLE = 420, dpr = 1;
+  var stars = [], streaks = [], secs = [], anims = [];
+  var tunnel = 0;
+
+  function now() { return performance.now(); }
+
+  /* ---------- geometry ---------- */
+
+  function holeCenter() {
+    var b = hole.getBoundingClientRect();
+    return { x: b.left + b.width / 2, y: b.top + b.height / 2, r: b.width / 2 };
   }
 
-  function seed() {
+  /* ---------- the hole: Gargantua look ---------- */
+
+  var TINT = "255,247,237";
+
+  function bloomBand(c, cx, cy, rx, ry, a0, a1, steps, w, peak, tilt, full) {
+    var passes = [[1, 1], [2.8, 0.32], [6, 0.11]];
+    c.lineCap = "round";
+    for (var p = 0; p < passes.length; p++) {
+      var wm = passes[p][0], am = passes[p][1];
+      for (var i = 0; i < steps; i++) {
+        var p0 = i / steps, p1 = (i + 1) / steps;
+        var mid = (p0 + p1) / 2;
+        var b0 = a0 + (a1 - a0) * p0;
+        var b1 = full ? b0 + (a1 - a0) / steps + 0.02 : a0 + (a1 - a0) * p1 + 0.02;
+        var prof = full
+          ? 0.32 + 0.68 * (0.5 + 0.5 * Math.cos((b0 + b1) / 2 - Math.PI))
+          : Math.sin(Math.PI * mid);
+        var alpha = peak * am * Math.pow(prof, 1.25);
+        if (alpha < 0.004) continue;
+        c.beginPath();
+        c.ellipse(cx, cy, rx, ry, tilt, b0, b1);
+        c.lineWidth = w * wm * (0.35 + 0.65 * prof);
+        c.strokeStyle = "rgba(" + TINT + "," + alpha.toFixed(3) + ")";
+        c.stroke();
+      }
+    }
+  }
+
+  function photonRing(c, cx, cy, r) {
+    var g = c.createRadialGradient(cx, cy, r * 0.88, cx, cy, r * 1.42);
+    g.addColorStop(0, "rgba(255,255,255,0)");
+    g.addColorStop(0.30, "rgba(255,255,255,0.85)");
+    g.addColorStop(0.55, "rgba(255,255,255,0.20)");
+    g.addColorStop(1, "rgba(255,255,255,0)");
+    c.lineWidth = r * 0.40;
+    c.strokeStyle = g;
+    c.beginPath(); c.arc(cx, cy, r * 1.10, 0, Math.PI * 2); c.stroke();
+    c.beginPath(); c.arc(cx, cy, r, 0, Math.PI * 2);
+    c.lineWidth = 1.5; c.strokeStyle = "rgba(255,252,247,0.95)"; c.stroke();
+  }
+
+  function buildHole() {
+    base.width = Math.max(1, Math.round(HOLE * dpr));
+    base.height = base.width;
+    var c = base.getContext("2d");
+    c.setTransform(dpr, 0, 0, dpr, 0, 0);
+    var m = HOLE / 2, R = HOLE * 0.150;
+    c.clearRect(0, 0, HOLE, HOLE);
+
+    var halo = c.createRadialGradient(m, m, R * 1.05, m, m, R * 3.8);
+    halo.addColorStop(0, "rgba(255,255,255,0.10)");
+    halo.addColorStop(0.30, "rgba(255,255,255,0.045)");
+    halo.addColorStop(1, "rgba(255,255,255,0)");
+    c.fillStyle = halo;
+    c.fillRect(0, 0, HOLE, HOLE);
+
+    c.globalCompositeOperation = "lighter";
+    var steps = small ? 26 : 52;
+    // the far side of the disk, lensed up and over the shadow
+    bloomBand(c, m, m, R * 1.46, R * 1.16, Math.PI * 1.03, Math.PI * 1.97, steps, R * 0.105, 0.62, -0.03, false);
+    bloomBand(c, m, m, R * 2.00, R * 1.42, Math.PI * 1.08, Math.PI * 1.92, steps, R * 0.055, 0.24, -0.04, false);
+    // the far side again, bent under the shadow
+    bloomBand(c, m, m, R * 1.30, R * 0.62, Math.PI * 0.06, Math.PI * 0.94, steps, R * 0.075, 0.48, 0.03, false);
+    bloomBand(c, m, m, R * 1.85, R * 0.95, Math.PI * 0.18, Math.PI * 0.82, steps, R * 0.045, 0.20, 0.04, false);
+
+    c.globalCompositeOperation = "source-over";
+    c.beginPath(); c.arc(m, m, R, 0, Math.PI * 2);
+    c.fillStyle = "#000"; c.fill();
+
+    c.globalCompositeOperation = "lighter";
+    photonRing(c, m, m, R);
+    bloomBand(c, m, m, R * 2.30, R * 0.20, 0, Math.PI * 2, small ? 40 : 72, R * 0.060, 0.55, 0.02, true);
+    bloomBand(c, m, m, R * 1.20, R * 0.105, 0, Math.PI * 2, small ? 30 : 52, R * 0.038, 0.65, -0.02, true);
+    c.globalCompositeOperation = "source-over";
+  }
+
+  function drawHole(ts, energy) {
+    hctx.setTransform(1, 0, 0, 1, 0, 0);
+    hctx.clearRect(0, 0, holeC.width, holeC.height);
+    hctx.drawImage(base, 0, 0);
+    hctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    var m = HOLE / 2, R = HOLE * 0.150;
+
+    // a bright knot of infalling matter orbiting the near side
+    hctx.globalCompositeOperation = "lighter";
+    var ph = (ts / 5200) % 1;
+    var steps = small ? 24 : 40;
+    for (var i = 0; i < steps; i++) {
+      var p = i / steps;
+      var d = Math.abs(((p - ph + 1.5) % 1) - 0.5);
+      var alpha = Math.max(0, 0.8 - d * 2.4) * 0.45;
+      if (alpha < 0.004) continue;
+      hctx.beginPath();
+      hctx.ellipse(m, m, R * 2.30, R * 0.20, 0.02, p * Math.PI * 2, p * Math.PI * 2 + (Math.PI * 2) / steps + 0.01);
+      hctx.lineWidth = R * 0.05;
+      hctx.strokeStyle = "rgba(255,255,255," + alpha.toFixed(3) + ")";
+      hctx.stroke();
+    }
+
+    var pulse = 0.10 + 0.05 * Math.sin(ts / 1100) + energy * 0.55;
+    hctx.beginPath();
+    hctx.arc(m, m, R * 1.02, 0, Math.PI * 2);
+    hctx.lineWidth = 2 + energy * 7;
+    hctx.strokeStyle = "rgba(255,255,255," + Math.min(0.95, pulse).toFixed(3) + ")";
+    hctx.stroke();
+    hctx.globalCompositeOperation = "source-over";
+  }
+
+  /* ---------- stars and the wormhole tunnel ---------- */
+
+  function seedStars() {
     stars = [];
-    var count = Math.round((window.innerWidth * window.innerHeight) / 9000);
+    var count = Math.min(300, Math.round((W * H) / 9000));
     for (var i = 0; i < count; i++) {
       stars.push({
-        x: Math.random() * window.innerWidth,
-        y: Math.random() * window.innerHeight,
-        r: Math.random() * 1.4 + 0.25,
-        a: Math.random() * 0.7 + 0.15,
-        drift: Math.random() * 0.25 + 0.05
+        x: Math.random() * W, y: Math.random() * H,
+        r: Math.random() * 1.3 + 0.25,
+        a: Math.random() * 0.65 + 0.15,
+        drift: Math.random() * 0.22 + 0.05
       });
     }
   }
 
-  function holeCenter() {
-    var box = hole.getBoundingClientRect();
-    return { x: box.left + box.width / 2, y: box.top + box.height / 2, r: box.width / 2 };
+  function seedStreaks() {
+    streaks = [];
+    var n = small ? 90 : 180;
+    for (var i = 0; i < n; i++) {
+      streaks.push({
+        a: Math.random() * Math.PI * 2,
+        r: Math.random(),
+        v: 0.22 + Math.random() * 0.85,
+        w: 0.5 + Math.random() * 1.1
+      });
+    }
   }
 
-  function frame() {
-    var center = holeCenter();
-    ctx.clearRect(0, 0, window.innerWidth, window.innerHeight);
+  function drawTunnel(hc, ts, dt, fade) {
+    var maxR = Math.sqrt(W * W + H * H) * 0.72;
+    sctx.globalCompositeOperation = "lighter";
+    for (var i = 0; i < streaks.length; i++) {
+      var s = streaks[i];
+      s.r += (s.v * dt / 1000) * (0.3 + s.r * 1.9);
+      if (s.r > 1) { s.r = Math.random() * 0.04; s.a = Math.random() * Math.PI * 2; }
+      var r0 = s.r * maxR;
+      var len = (0.09 + s.r * 0.55) * maxR * (0.4 + s.v);
+      var ca = Math.cos(s.a), sa = Math.sin(s.a);
+      var alpha = Math.min(0.9, (0.10 + s.r * 1.05) * (1 - Math.abs(s.r - 0.5) * 0.7)) * fade;
+      if (alpha < 0.01) continue;
+      sctx.strokeStyle = "rgba(255,255,255," + alpha.toFixed(3) + ")";
+      sctx.lineWidth = s.w * (0.4 + s.r * 2.4);
+      sctx.beginPath();
+      sctx.moveTo(hc.x + ca * r0, hc.y + sa * r0);
+      sctx.lineTo(hc.x + ca * (r0 + len), hc.y + sa * (r0 + len));
+      sctx.stroke();
+    }
+    var rings = small ? 10 : 16;
+    for (var k = 0; k < rings; k++) {
+      var p = ((ts / 1500) + k / rings) % 1;
+      var rr = Math.pow(p, 2.3) * maxR;
+      var ra = Math.sin(Math.PI * p) * 0.16 * fade;
+      if (ra < 0.01) continue;
+      sctx.beginPath();
+      sctx.arc(hc.x, hc.y, rr, 0, Math.PI * 2);
+      sctx.lineWidth = 1 + (1 - p) * 2.2;
+      sctx.strokeStyle = "rgba(255,255,255," + ra.toFixed(3) + ")";
+      sctx.stroke();
+    }
+    sctx.globalCompositeOperation = "source-over";
+  }
+
+  function drawStars(ts, dt) {
+    sctx.clearRect(0, 0, W, H);
+    var hc = holeCenter();
+    if (state === "wormhole" || (state === "return" && tunnel > 0.01)) {
+      drawTunnel(hc, ts, dt, state === "wormhole" ? 1 : tunnel);
+      return;
+    }
+    var pulling = state === "swallow" || state === "gone";
     for (var i = 0; i < stars.length; i++) {
       var s = stars[i];
-      if (pulled) {
-        var dx = center.x - s.x;
-        var dy = center.y - s.y;
+      if (pulling) {
+        var dx = hc.x - s.x, dy = hc.y - s.y;
         var d = Math.sqrt(dx * dx + dy * dy) || 1;
-        var pull = 900 / (d + 60);
+        var pull = (1400 / (d + 80)) * (dt / 16);
         s.x += (dx / d) * pull;
         s.y += (dy / d) * pull;
-        if (d < center.r * 0.55) {
-          s.x = Math.random() * window.innerWidth;
-          s.y = Math.random() * window.innerHeight;
+        if (d < hc.r * 0.5) {
+          s.x = Math.random() * W;
+          s.y = Math.random() * H;
         }
       } else {
-        s.y += s.drift;
-        if (s.y > window.innerHeight) { s.y = 0; s.x = Math.random() * window.innerWidth; }
+        s.y += s.drift * (dt / 16);
+        if (s.y > H) { s.y = 0; s.x = Math.random() * W; }
       }
-      ctx.beginPath();
-      ctx.fillStyle = "rgba(255,255,255," + s.a + ")";
-      ctx.arc(s.x, s.y, s.r, 0, Math.PI * 2);
-      ctx.fill();
+      sctx.beginPath();
+      sctx.fillStyle = "rgba(255,255,255," + s.a.toFixed(3) + ")";
+      sctx.arc(s.x, s.y, s.r, 0, Math.PI * 2);
+      sctx.fill();
     }
+  }
+
+  /* ---------- spaghettification ---------- */
+
+  function collectSections() {
+    secs = [].slice.call(content.querySelectorAll("section"));
+  }
+
+  function startSwallow() {
+    if (state !== "idle" || anims.length) return;
+    state = "swallow";
+    document.body.classList.add("is-swallow", "busy");
+    note.textContent = "spaghettification";
+    btnSwallow.disabled = true;
+    var hc = holeCenter();
+    var t = now();
+    anims = secs.map(function (el, i) {
+      var b = el.getBoundingClientRect();
+      var ox = b.left + b.width / 2, oy = b.top + b.height / 2;
+      return {
+        el: el, mode: "in",
+        hx: hc.x, hy: hc.y, ox: ox, oy: oy,
+        r0: Math.sqrt(Math.pow(hc.x - ox, 2) + Math.pow(hc.y - oy, 2)),
+        a0: Math.atan2(oy - hc.y, ox - hc.x),
+        spin: (i % 2 ? 1 : -1) * (1.7 + i * 0.13),
+        t0: t + i * 70,
+        dur: 1150 + i * 40
+      };
+    });
+    var last = anims[anims.length - 1];
+    var end = last.t0 + last.dur + 80;
+    window.setTimeout(function () {
+      anims = [];
+      document.body.classList.remove("busy");
+      document.body.classList.add("gone");
+      note.textContent = "nothing escapes";
+      state = "gone";
+      btnSwallow.disabled = false;
+    }, Math.max(120, end - now()));
+  }
+
+  function startReturn() {
+    if (state !== "gone") return;
+    state = "wormhole";
+    tunnel = 1;
+    document.body.classList.remove("gone");
+    document.body.classList.add("is-wormhole", "busy");
+    var c0 = holeCenter();
+    var zoom = (1.25 * Math.min(W, H)) / (2 * c0.r);
+    hole.style.transform = "translate(" + (W / 2 - c0.x).toFixed(0) + "px," + (H / 2 - c0.y).toFixed(0) + "px) scale(" + zoom.toFixed(2) + ")";
+    note.textContent = "entering the wormhole";
+    btnRestore.disabled = true;
+    flash.classList.add("on");
+    window.setTimeout(function () {
+      flash.classList.remove("on");
+      state = "return";
+      document.body.classList.remove("is-wormhole");
+      hole.style.transform = "";
+      note.textContent = "falling back out";
+      var hc = holeCenter();
+      var t = now();
+      anims = secs.map(function (el, i) {
+        el.style.transform = "";
+        el.style.opacity = "0";
+        var b = el.getBoundingClientRect();
+        var ox = b.left + b.width / 2, oy = b.top + b.height / 2;
+        return {
+          el: el, mode: "out",
+          hx: hc.x, hy: hc.y, ox: ox, oy: oy,
+          r0: Math.sqrt(Math.pow(hc.x - ox, 2) + Math.pow(hc.y - oy, 2)),
+          a0: Math.atan2(oy - hc.y, ox - hc.x),
+          spin: (i % 2 ? 1 : -1) * (1.5 + i * 0.1),
+          t0: t + i * 95,
+          dur: 1000
+        };
+      });
+      var last = anims[anims.length - 1];
+      window.setTimeout(function () {
+        anims = [];
+        state = "idle";
+        tunnel = 0;
+        note.textContent = "event horizon";
+        btnRestore.disabled = false;
+        document.body.classList.remove("busy");
+        secs.forEach(function (el) {
+          el.style.transform = "";
+          el.style.opacity = "";
+          el.style.filter = "";
+        });
+      }, Math.max(120, last.t0 + last.dur + 60 - now()));
+    }, reduce ? 500 : 1900);
+  }
+
+  function updateSections(ts) {
+    for (var i = 0; i < anims.length; i++) {
+      var a = anims[i];
+      var t = (ts - a.t0) / a.dur;
+      if (t < 0) continue;
+      if (t > 1) t = 1;
+      var stretch, thin, dist, ang, op;
+      if (a.mode === "in") {
+        var e = t * t;
+        dist = a.r0 * (1 - 0.985 * e);
+        ang = a.a0 + a.spin * e;
+        stretch = 1 + 10 * e;
+        thin = Math.max(0.015, 1 - 0.99 * e);
+        op = 1 - Math.pow(t, 1.5);
+      } else {
+        var k = 1 - Math.pow(1 - t, 3);
+        dist = a.r0 * (1 - k);
+        ang = a.a0 + a.spin * (1 - k) * 1.4;
+        stretch = 1 + 9 * (1 - k);
+        thin = Math.max(0.02, 1 - 0.98 * (1 - k));
+        op = Math.min(1, k * 1.5);
+      }
+      var x = a.hx + Math.cos(ang) * dist;
+      var y = a.hy + Math.sin(ang) * dist;
+      var dx = x - a.ox, dy = y - a.oy;
+      a.el.style.transform =
+        "translate3d(" + dx.toFixed(1) + "px," + dy.toFixed(1) + "px,0) rotate(" +
+        (ang + Math.PI / 2).toFixed(3) + "rad) scale(" + thin.toFixed(3) + "," + stretch.toFixed(3) + ")";
+      a.el.style.opacity = op.toFixed(3);
+      if (!small) a.el.style.filter = "blur(" + (t * 3).toFixed(1) + "px)";
+      if (t >= 1 && a.mode === "in") { a.el.style.opacity = "0"; }
+    }
+  }
+
+  function energy() {
+    if (state === "swallow") return 0.55;
+    if (state === "wormhole") return 1;
+    if (state === "return") return 0.7;
+    if (state === "gone") return 0.25;
+    return 0;
+  }
+
+  /* ---------- loop ---------- */
+
+  var lastT = 0;
+  function frame(ts) {
+    var t = now();
+    var dt = lastT ? Math.min(60, t - lastT) : 16;
+    lastT = t;
+    if (state === "return" && tunnel > 0) tunnel = Math.max(0, tunnel - dt / 700);
+    drawStars(t, dt);
+    drawHole(t, energy());
+    if (anims.length) updateSections(t);
     window.requestAnimationFrame(frame);
   }
 
-  function swallow() {
-    var center = holeCenter();
-    var blocks = content.querySelectorAll("section");
-    hole.classList.add("active");
-    pulled = true;
-    note.textContent = "swallowing";
-    for (var i = 0; i < blocks.length; i++) {
-      var box = blocks[i].getBoundingClientRect();
-      var dx = center.x - (box.left + box.width / 2);
-      var dy = center.y - (box.top + box.height / 2);
-      var spin = (i % 2 ? -1 : 1) * (240 + i * 30);
-      blocks[i].style.transitionDelay = (i * 0.12) + "s";
-      blocks[i].style.transform = "translate(" + dx + "px," + dy + "px) rotate(" + spin + "deg) scale(0.03)";
-      blocks[i].style.opacity = "0";
-      blocks[i].style.filter = "blur(6px)";
-    }
-    window.setTimeout(function () {
-      document.body.classList.add("gone");
-      note.textContent = "nothing escapes";
-    }, reduce ? 400 : 900 + blocks.length * 120 + 900);
+  function size() {
+    small = window.innerWidth < 860;
+    dpr = Math.min(window.devicePixelRatio || 1, small ? 1.6 : 2);
+    W = window.innerWidth;
+    H = window.innerHeight;
+    starsC.width = Math.round(W * dpr);
+    starsC.height = Math.round(H * dpr);
+    sctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    var box = holeC.getBoundingClientRect();
+    HOLE = Math.max(160, Math.round(box.width || 320));
+    holeC.width = Math.round(HOLE * dpr);
+    holeC.height = Math.round(HOLE * dpr);
+    hctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    buildHole();
+    seedStars();
+    seedStreaks();
   }
 
-  function bringBack() {
-    var blocks = content.querySelectorAll("section");
-    document.body.classList.remove("gone");
-    hole.classList.remove("active");
-    pulled = false;
-    note.textContent = "event horizon";
-    for (var i = 0; i < blocks.length; i++) {
-      blocks[i].style.transitionDelay = (i * 0.05) + "s";
-      blocks[i].style.transform = "none";
-      blocks[i].style.opacity = "1";
-      blocks[i].style.filter = "none";
-    }
-  }
+  btnSwallow.addEventListener("click", startSwallow);
+  btnRestore.addEventListener("click", startReturn);
+  window.addEventListener("resize", function () {
+    if (state !== "idle") return;
+    size();
+  });
+  window.addEventListener("load", size);
 
-  button.addEventListener("click", swallow);
-  restore.addEventListener("click", bringBack);
-  window.addEventListener("resize", function () { size(); seed(); });
-
+  collectSections();
   size();
-  seed();
-  frame();
+  window.requestAnimationFrame(frame);
 })();
 </script>
 </body>
