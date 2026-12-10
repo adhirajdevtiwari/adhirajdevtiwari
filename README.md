@@ -24,7 +24,7 @@
 <tr>
 <td valign="middle">
 
-Hello there! I'm **Adhiraj Tiwari**, a B.Tech student at MAIT, Delhi. I build full-stack apps and LLM-based tools, practise DSA, and send fixes to open-source projects. Currently looking for SDE roles.
+Hello there! I'm **Adhiraj Dev Tiwari**, a B.Tech student at MAIT, Delhi. I build full-stack apps and LLM-based tools, practise DSA, and send fixes to open-source projects. Currently looking for SDE roles.
 
 <p align="center">
 B.Tech at MAIT, Delhi<br/>
