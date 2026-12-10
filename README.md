@@ -87,6 +87,7 @@ Flipkart GRID semifinalist<br/>
 </p>
 
 <p align="center"><img src="assets/activity.svg" width="100%" alt="contribution graph" /></p>
+<p align="center"><img src="assets/heatmap.svg" width="100%" alt="contribution activity over the last year" /></p>
 
 <p align="center">
 <img alt="snake" src="https://raw.githubusercontent.com/adhirajdevtiwari/adhirajdevtiwari/output/github-contribution-grid-snake.svg" />
