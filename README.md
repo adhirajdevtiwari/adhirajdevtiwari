@@ -32,7 +32,7 @@ Flipkart GRID semifinalist<br/>
 2 hackathon wins, 2 runner-up finishes<br/>
 500+ DSA problems solved<br/>
 <!-- pr-count:start -->
-8 open-source PRs merged
+14 open-source PRs merged
 <!-- pr-count:end -->
 </p>
 
@@ -67,12 +67,14 @@ Flipkart GRID semifinalist<br/>
 | Project | What I changed | PR |
 |---|---|---|
 <!-- pr-table:start -->
-| [SNAGLINE](https://github.com/Under-Research-Labs/SNAGLINE) | Reject non-integer and non-numeric settings in MeltdownDetector | [#931](https://github.com/Under-Research-Labs/SNAGLINE/pull/931) |
-| [win-dev-doctor](https://github.com/reillywalter/win-dev-doctor) | New tool checks: sqlite3, Biome, dust | [#164](https://github.com/reillywalter/win-dev-doctor/pull/164), [#302](https://github.com/reillywalter/win-dev-doctor/pull/302), [#305](https://github.com/reillywalter/win-dev-doctor/pull/305) |
-| [simple-invoicing](https://github.com/nikhilb2/simple-invoicing-free-gst-billing-software) | Backend fix: refuse an empty password on SMTP config update | [#1458](https://github.com/nikhilb2/simple-invoicing-free-gst-billing-software/pull/1458) |
-| [reefglass-aquarium](https://github.com/opethlike/reefglass-aquarium) | Animal search handles em dashes and nonbreaking hyphens | [#75](https://github.com/opethlike/reefglass-aquarium/pull/75) |
-| [shamy-arabic-nlp](https://github.com/omarelshamy25x/shamy-arabic-nlp) | Arabizi converter keeps @mentions and #hashtags | [#64](https://github.com/omarelshamy25x/shamy-arabic-nlp/pull/64) |
-| [JASALI](https://github.com/srebughini/JASALI) | Fixed GasMixture with mass fractions, with tests | [#17](https://github.com/srebughini/JASALI/pull/17) |
+| [win-dev-doctor](https://github.com/reillywalter/win-dev-doctor) | feat(check): add oxlint availability check | [#312](https://github.com/reillywalter/win-dev-doctor/pull/312) |
+| [win-dev-doctor](https://github.com/reillywalter/win-dev-doctor) | feat(checks): add dust availability check | [#305](https://github.com/reillywalter/win-dev-doctor/pull/305) |
+| [SNAGLINE](https://github.com/Under-Research-Labs/SNAGLINE) | fix(meltdown): reject non-integer and non-numeric explicit knobs | [#931](https://github.com/Under-Research-Labs/SNAGLINE/pull/931) |
+| [win-dev-doctor](https://github.com/reillywalter/win-dev-doctor) | feat(checks): add Biome availability checkAdd biome check | [#302](https://github.com/reillywalter/win-dev-doctor/pull/302) |
+| [win-dev-doctor](https://github.com/reillywalter/win-dev-doctor) | feat(check): add sqlite3 CLI availability check | [#164](https://github.com/reillywalter/win-dev-doctor/pull/164) |
+| [simple-invoicing-free-gst-billing-software](https://github.com/nikhilb2/simple-invoicing-free-gst-billing-software) | fix(backend): refuse an empty password when updating an SMTP configuration | [#1458](https://github.com/nikhilb2/simple-invoicing-free-gst-billing-software/pull/1458) |
+| [reefglass-aquarium](https://github.com/opethlike/reefglass-aquarium) | Normalize em dashes and nonbreaking hyphens in animal search (closes #54) | [#75](https://github.com/opethlike/reefglass-aquarium/pull/75) |
+| [JASALI](https://github.com/srebughini/JASALI) | Fix GasMixture with mass fractions (fixes #16) | [#17](https://github.com/srebughini/JASALI/pull/17) |
 <!-- pr-table:end -->
 
 <h2 align="center">Statistics</h2>
@@ -93,8 +95,10 @@ Flipkart GRID semifinalist<br/>
 <h2 align="center">Projects</h2>
 
 <!-- projects:start -->
-- **[my-agent-builder](https://github.com/adhirajdevtiwari/my-agent-builder)** (TypeScript)
-- **[Audit_Edoofa](https://github.com/adhirajdevtiwari/Audit_Edoofa)** (TypeScript, with tests)
-- **[Self_driving-Car](https://github.com/adhirajdevtiwari/Self_driving-Car)** (JavaScript, car simulation)
-- **[Mac_os_adhiraj](https://github.com/adhirajdevtiwari/Mac_os_adhiraj)** (macOS-style portfolio site)
+- **[Audit_Edoofa](https://github.com/adhirajdevtiwari/Audit_Edoofa)** (TypeScript) - Audits exported WhatsApp chats into a findings report and Google Sheet (Next.js, TypeScript)
+- **[my-agent-builder](https://github.com/adhirajdevtiwari/my-agent-builder)** (TypeScript) - Next.js starter with Clerk sign-in, route protection and Convex user records
+- **[Self_driving-Car](https://github.com/adhirajdevtiwari/Self_driving-Car)** (JavaScript) - Canvas car simulation with steering, headlights and ray-cast sensors (JavaScript)
+- **[Korean-McKinley-and-Rice-Drive-](https://github.com/adhirajdevtiwari/Korean-McKinley-and-Rice-Drive-)** (Python) - Korean McKinley and Rice Drive  Hackathon code
+- **[MeetingMind-AI](https://github.com/adhirajdevtiwari/MeetingMind-AI)** (Python) - CLI that transcribes YouTube links or local audio/video with Whisper (Python)
+- **[Simple_MCP_tool](https://github.com/adhirajdevtiwari/Simple_MCP_tool)** (JavaScript)
 <!-- projects:end -->
