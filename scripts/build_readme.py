@@ -695,7 +695,8 @@ def main() -> int:
     readme = replace_block(
         readme,
         "stats",
-        '<img width="60%" src="assets/stats-card.svg" alt="GitHub stats" />',
+        '<img width="49%" src="assets/stats-card.svg" alt="GitHub stats" />\n'
+        '<img width="49%" src="assets/streak-card.svg" alt="contribution streak" />',
     )
     readme = replace_block(readme, "projects", project_rows(repos))
     if write_if_changed(readme_path, readme):
