@@ -120,17 +120,18 @@
   body.gone #swallow { display: none; }
 
   @media (max-width: 860px) {
-    .wrap { grid-template-columns: 1fr; gap: 0; padding: 14px 16px 150px; }
+    .wrap { grid-template-columns: 1fr; gap: 0; padding: 14px 16px 120px; }
     #content { overflow: clip; }
-    .hole-wrap {
-      position: fixed; bottom: 112px; right: 6px; z-index: 5;
-      width: 148px; pointer-events: none;
-    }
-    .hole { position: relative; top: auto; width: 148px; height: 148px; max-width: 148px; margin: 0; }
+    .hole-wrap { position: relative; width: 100%; padding: 10px 0 4px; }
+    .hole { position: relative; top: auto; width: 220px; height: 220px; max-width: 220px; margin: 0 auto; }
     .hole-note { display: none; }
     .bar { padding: 16px 16px 0; font-size: 11px; }
     #content section { padding: 18px 16px; }
     button, .button { padding: 13px 20px; font-size: 12px; letter-spacing: .14em; }
+    body.hole-stage .hole-wrap {
+      position: fixed; left: 50%; top: 50%; right: auto; bottom: auto; z-index: 5;
+      width: 220px; padding: 0; transform: translate(-50%, -50%);
+    }
   }
   @media (prefers-reduced-motion: reduce) {
     #content section { will-change: auto; }
@@ -475,7 +476,7 @@
   function startSwallow() {
     if (state !== "idle" || anims.length) return;
     state = "swallow";
-    document.body.classList.add("is-swallow", "busy");
+    document.body.classList.add("is-swallow", "busy", "hole-stage");
     note.textContent = "spaghettification";
     btnSwallow.disabled = true;
     var hc = holeCenter();
@@ -547,7 +548,7 @@
         tunnel = 0;
         note.textContent = "event horizon";
         btnRestore.disabled = false;
-        document.body.classList.remove("busy");
+        document.body.classList.remove("busy", "hole-stage");
         secs.forEach(function (el) {
           el.style.transform = "";
           el.style.opacity = "";
