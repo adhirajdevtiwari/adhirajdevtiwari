@@ -94,6 +94,9 @@ def fetch_profile() -> dict:
           }
         }
         contributionsCollection {
+          totalCommitContributions
+          totalIssueContributions
+          repositoriesContributedTo(first: 1, includeUserRepositories: true) { totalCount }
           contributionCalendar {
             totalContributions
             weeks { contributionDays { date contributionCount } }
@@ -122,51 +125,6 @@ def fetch_merged_pulls() -> list[dict]:
         if len(items) < 100:
             break
     return pulls
-
-
-def fetch_extras() -> dict:
-    """This year's commits and issues, and the repositories contributed to.
-
-    Best effort: a schema change or a rate limit leaves the cards at zero instead of failing the refresh.
-    """
-    now = datetime.now(timezone.utc)
-    query = """
-    query ($login: String!, $from: DateTime!, $to: DateTime!) {
-      user(login: $login) {
-        year: contributionsCollection(from: $from, to: $to) {
-          totalCommitContributions
-          totalIssueContributions
-        }
-        contributionsCollection {
-          repositoriesContributedTo(first: 1, includeUserRepositories: true) { totalCount }
-        }
-      }
-    }
-    """
-    try:
-        data = _request(
-            f"{API}/graphql",
-            method="POST",
-            payload={
-                "query": query,
-                "variables": {
-                    "login": LOGIN,
-                    "from": f"{now.year}-01-01T00:00:00Z",
-                    "to": now.strftime("%Y-%m-%dT%H:%M:%SZ"),
-                },
-            },
-        )
-        user = data["data"]["user"]
-        return {
-            "commits": int(user["year"]["totalCommitContributions"]),
-            "issues": int(user["year"]["totalIssueContributions"]),
-            "contributedTo": int(
-                user["contributionsCollection"]["repositoriesContributedTo"]["totalCount"]
-            ),
-        }
-    except Exception as exc:  # pragma: no cover - network path
-        print(f"extra stats unavailable: {exc}", file=sys.stderr)
-        return {}
 
 
 # ------------------------------------------------------------------------- data
@@ -645,7 +603,12 @@ def main() -> int:
         profile["contributionsCollection"]["contributionCalendar"]["totalContributions"]
     )
     (current, current_start, current_end), (longest, longest_start, longest_end) = streak_windows(days)
-    extras = fetch_extras()
+    collection = profile["contributionsCollection"]
+    extras = {
+        "commits": int(collection["totalCommitContributions"]),
+        "issues": int(collection["totalIssueContributions"]),
+        "contributedTo": int(collection["repositoriesContributedTo"]["totalCount"]),
+    }
     merged = len(pulls)
     first_day = days[0][0] if days else datetime.now(timezone.utc).date()
 
@@ -697,10 +660,6 @@ def main() -> int:
         ),
         "assets/click-me.svg": click_me_svg(),
     }
-    if not extras:
-        # keep the card the page already has rather than publishing zeros
-        images.pop("assets/stats-card.svg", None)
-
     changed = []
     for relative, content in images.items():
         if write_if_changed(ROOT / relative, content):
