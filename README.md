@@ -81,8 +81,8 @@ Flipkart GRID semifinalist<br/>
 
 <p align="center">
   <!-- stats:start -->
-<img height="165" src="assets/stats.svg" alt="GitHub stats" />
-<img height="165" src="assets/streak.svg" alt="contribution streak" />
+<img width="49%" src="assets/stats-card.svg" alt="GitHub stats" />
+<img width="49%" src="assets/streak-card.svg" alt="contribution streak" />
 <!-- stats:end -->
 </p>
 
