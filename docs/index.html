@@ -57,9 +57,12 @@
   .facts li::before { content: "\2014  "; color: var(--faint); }
   .chips { display: flex; flex-wrap: wrap; gap: 8px; }
   .chips span { border: 1px solid var(--grid); color: var(--line); padding: 6px 12px; font-size: 12px; letter-spacing: .1em; }
-  .cards { display: flex; flex-wrap: wrap; gap: 14px; }
-  .cards img { width: min(100%, 495px); height: auto; }
+  .stats-row { display: flex; flex-wrap: wrap; gap: 14px; align-items: flex-start; }
+  .stats-row img { height: auto; min-width: 0; }
+  .stats-row img:first-child { flex: 0 0 46%; }
+  .stats-row img:last-child { flex: 1 1 0; }
   .graph img { width: 100%; height: auto; display: block; }
+  .heatmap { width: 100%; height: auto; display: block; margin-top: 14px; }
   ul.projects { list-style: none; margin: 0; padding: 0; }
   ul.projects li { padding: 9px 0; border-bottom: 1px solid var(--grid); font-size: 14px; }
   ul.projects li:last-child { border-bottom: 0; }
@@ -127,6 +130,7 @@
     .hole-note { display: none; }
     .bar { padding: 16px 16px 0; font-size: 11px; }
     #content section { padding: 18px 16px; }
+    .stats-row img:first-child, .stats-row img:last-child { flex: 1 1 100%; }
     button, .button { padding: 13px 20px; font-size: 12px; letter-spacing: .14em; }
     body.hole-stage .hole-wrap {
       position: fixed; left: 50%; top: 50%; right: auto; bottom: auto; z-index: 5;
@@ -179,17 +183,18 @@
       </div>
     </section>
 
-    <section>
+    <section id="stats">
       <h2>Statistics</h2>
-      <div class="cards">
-        <img src="assets/stats.svg" alt="GitHub stats" />
-        <img src="assets/streak.svg" alt="Contribution streak" />
+      <div class="stats-row">
+        <img src="assets/stats-card.svg" alt="GitHub stats: stars, commits, pull requests, issues and rank" />
+        <img src="assets/streak-card.svg" alt="Total contributions, current streak and longest streak" />
       </div>
     </section>
 
-    <section class="graph">
+    <section class="graph" id="graph">
       <h2>Contributions</h2>
       <img src="assets/activity.svg" alt="Contribution graph" />
+      <img class="heatmap" src="assets/heatmap.svg" alt="Contribution activity over the last year" />
     </section>
 
     <section>
