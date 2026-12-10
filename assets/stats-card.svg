@@ -4,11 +4,11 @@
 <g transform="translate(16 40)" fill="none" stroke="#aaaaaa" stroke-width="1.1" stroke-linejoin="round" stroke-linecap="round" color="#aaaaaa"><path d="M5 0.6 6.4 3.6 9.7 4 7.3 6.4 7.9 9.7 5 8.1 2.1 9.7 2.7 6.4 0.3 4 3.6 3.6Z"/></g>
 <text x="32" y="48" font-family="monospace" font-size="8.5" fill="#aaaaaa">Total Stars Earned:</text><text x="200" y="48" text-anchor="end" font-family="monospace" font-size="8.5" fill="#ffffff">0</text>
 <g transform="translate(16 57)" fill="none" stroke="#aaaaaa" stroke-width="1.1" stroke-linejoin="round" stroke-linecap="round" color="#aaaaaa"><circle cx="5" cy="5" r="3.4"/><path d="M5 0.4v1.4M5 8.2v1.4"/></g>
-<text x="32" y="65" font-family="monospace" font-size="8.5" fill="#aaaaaa">Total Commits (2026):</text><text x="200" y="65" text-anchor="end" font-family="monospace" font-size="8.5" fill="#ffffff">101</text>
+<text x="32" y="65" font-family="monospace" font-size="8.5" fill="#aaaaaa">Total Commits (2026):</text><text x="200" y="65" text-anchor="end" font-family="monospace" font-size="8.5" fill="#ffffff">103</text>
 <g transform="translate(16 74)" fill="none" stroke="#aaaaaa" stroke-width="1.1" stroke-linejoin="round" stroke-linecap="round" color="#aaaaaa"><circle cx="2.4" cy="2.4" r="1.6"/><circle cx="2.4" cy="7.6" r="1.6"/><path d="M2.4 4v2"/><circle cx="7.6" cy="7.6" r="1.6"/><path d="M7.6 6V3.2a1.6 1.6 0 0 0-1.6-1.6H4.4"/></g>
 <text x="32" y="82" font-family="monospace" font-size="8.5" fill="#aaaaaa">Total PRs:</text><text x="200" y="82" text-anchor="end" font-family="monospace" font-size="8.5" fill="#ffffff">14</text>
 <g transform="translate(16 91)" fill="none" stroke="#aaaaaa" stroke-width="1.1" stroke-linejoin="round" stroke-linecap="round" color="#aaaaaa"><circle cx="5" cy="5" r="4.2"/><path d="M5 4.2v3.1"/><circle cx="5" cy="2.6" r="0.55" fill="currentColor"/></g>
 <text x="32" y="99" font-family="monospace" font-size="8.5" fill="#aaaaaa">Total Issues:</text><text x="200" y="99" text-anchor="end" font-family="monospace" font-size="8.5" fill="#ffffff">1</text>
-<circle cx="300" cy="70" r="37" fill="none" stroke="#2a2a2a" stroke-width="8"/><circle cx="300" cy="70" r="37" fill="none" stroke="#ffffff" stroke-width="8" stroke-linecap="round" stroke-dasharray="49.9 182.6" transform="rotate(-90 300 70)"/>
+<circle cx="300" cy="70" r="37" fill="none" stroke="#2a2a2a" stroke-width="8"/><circle cx="300" cy="70" r="37" fill="none" stroke="#ffffff" stroke-width="8" stroke-linecap="round" stroke-dasharray="50.5 182.0" transform="rotate(-90 300 70)"/>
 <text x="300" y="76" text-anchor="middle" font-family="monospace" font-size="17" font-weight="700" fill="#ffffff">C</text>
 </svg>
