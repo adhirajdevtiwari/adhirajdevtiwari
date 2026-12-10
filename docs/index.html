@@ -34,8 +34,8 @@
 
   .wrap {
     position: relative; z-index: 2; display: grid;
-    grid-template-columns: minmax(0, 690px) minmax(320px, 1fr);
-    gap: 56px; max-width: 1320px; margin: 0 auto; padding: 28px 32px 140px;
+    grid-template-columns: minmax(0, 760px) minmax(300px, 1fr);
+    gap: 28px; max-width: 1360px; margin: 0 auto; padding: 28px 32px 140px;
   }
 
   #content { min-width: 0; }
@@ -323,7 +323,6 @@
     c.globalCompositeOperation = "lighter";
     photonRing(c, m, m, R);
     bloomBand(c, m, m, R * 2.30, R * 0.20, 0, Math.PI * 2, small ? 130 : 280, R * 0.060, 0.34, 0.02, true);
-    bloomBand(c, m, m, R * 1.20, R * 0.105, 0, Math.PI * 2, small ? 100 : 220, R * 0.038, 0.40, -0.02, true);
     c.globalCompositeOperation = "source-over";
   }
 
@@ -362,7 +361,6 @@
     var spinInner = (ts / 7000) % 1;
     flowClump(hctx, m, R, R * 2.30, R * 0.20, 0.02, 0, Math.PI * 2, Math.PI * 2, R * 0.080, 1.0, spinInner, 0.36);
     flowClump(hctx, m, R, R * 2.30, R * 0.20, 0.02, 0, Math.PI * 2, Math.PI * 2, R * 0.072, 0.55, (spinInner + 0.52) % 1, 0.24);
-    flowClump(hctx, m, R, R * 1.20, R * 0.105, -0.02, 0, Math.PI * 2, Math.PI * 2, R * 0.048, 0.75, (spinInner * 1.4) % 1, 0.30);
     flowClump(hctx, m, R, R * 1.46, R * 1.16, -0.03, Math.PI * 1.03, Math.PI * 1.97, Math.PI * 0.94, R * 0.105, 0.70, spinOuter, 0.28);
     flowClump(hctx, m, R, R * 1.30, R * 0.62, 0.03, Math.PI * 0.06, Math.PI * 0.94, Math.PI * 0.88, R * 0.088, 0.60, (spinOuter + 0.35) % 1, 0.28);
     flowClump(hctx, m, R, R * 2.00, R * 1.42, -0.04, Math.PI * 1.08, Math.PI * 1.92, Math.PI * 0.84, R * 0.050, 0.30, (spinOuter + 0.2) % 1, 0.24);
