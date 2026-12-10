@@ -1,0 +1,329 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Adhiraj Tiwari</title>
+<meta name="description" content="Adhiraj Tiwari - full-stack developer. Click the button and watch the page fall into a black hole." />
+<style>
+  :root {
+    --bg: #000000;
+    --fg: #ffffff;
+    --muted: #aaaaaa;
+    --faint: #888888;
+    --line: #d0d0d0;
+    --grid: #2a2a2a;
+    --mono: ui-monospace, SFMono-Regular, Menlo, Consolas, "Courier New", monospace;
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; background: var(--bg); color: var(--fg); }
+  body { font-family: var(--mono); min-height: 100vh; overflow-x: hidden; -webkit-font-smoothing: antialiased; }
+  #stars { position: fixed; inset: 0; width: 100%; height: 100%; z-index: 0; }
+
+  .bar {
+    position: relative; z-index: 3; display: flex; justify-content: space-between;
+    align-items: baseline; gap: 16px; max-width: 1320px; margin: 0 auto;
+    padding: 26px 32px 0; font-size: 13px; letter-spacing: .12em;
+    text-transform: uppercase; color: var(--muted);
+  }
+  .bar a { color: var(--fg); text-decoration: none; border-bottom: 1px solid var(--grid); }
+  .bar a:hover { border-color: var(--line); }
+
+  .wrap {
+    position: relative; z-index: 2; display: grid;
+    grid-template-columns: minmax(0, 760px) minmax(260px, 1fr);
+    gap: 56px; max-width: 1320px; margin: 0 auto; padding: 28px 32px 140px;
+  }
+
+  #content { min-width: 0; }
+  #content section {
+    border: 1px solid var(--grid); padding: 22px 24px; margin-bottom: 20px;
+    background: rgba(0, 0, 0, .55); will-change: transform, opacity, filter;
+    transition: transform 1.5s cubic-bezier(.55, -.15, .75, .2), opacity 1.5s ease-in, filter 1.5s ease-in;
+  }
+  #content section h2 {
+    margin: 0 0 14px; font-size: 15px; font-weight: 600;
+    letter-spacing: .18em; text-transform: uppercase; color: var(--fg);
+  }
+  #content section p { margin: 0 0 10px; line-height: 1.65; color: var(--muted); font-size: 14px; }
+  #content section p:last-child { margin-bottom: 0; }
+  .banner { border: 0 !important; padding: 0 !important; background: none !important; }
+  .banner img { width: 100%; display: block; }
+  .facts { list-style: none; margin: 0; padding: 0; }
+  .facts li { color: var(--muted); font-size: 14px; line-height: 1.9; }
+  .facts li::before { content: "\2014  "; color: var(--faint); }
+  .chips { display: flex; flex-wrap: wrap; gap: 8px; }
+  .chips span { border: 1px solid var(--grid); color: var(--line); padding: 6px 12px; font-size: 12px; letter-spacing: .1em; }
+  .cards { display: flex; flex-wrap: wrap; gap: 14px; }
+  .cards img { width: min(100%, 495px); height: auto; }
+  .graph img { width: 100%; height: auto; display: block; }
+  ul.projects { list-style: none; margin: 0; padding: 0; }
+  ul.projects li { padding: 9px 0; border-bottom: 1px solid var(--grid); font-size: 14px; }
+  ul.projects li:last-child { border-bottom: 0; }
+  ul.projects a { color: var(--fg); text-decoration: none; }
+  ul.projects a:hover { text-decoration: underline; }
+  ul.projects .meta { color: var(--faint); margin-left: 10px; font-size: 12px; }
+  ul.projects .note { display: block; color: var(--muted); font-size: 13px; margin-top: 4px; }
+  table.prs { width: 100%; border-collapse: collapse; font-size: 13px; }
+  table.prs th, table.prs td { text-align: left; padding: 9px 10px 9px 0; border-bottom: 1px solid var(--grid); vertical-align: top; }
+  table.prs th { color: var(--faint); font-weight: 400; letter-spacing: .1em; text-transform: uppercase; font-size: 11px; }
+  table.prs td { color: var(--muted); }
+  table.prs a { color: var(--fg); text-decoration: none; }
+  table.prs a:hover { text-decoration: underline; }
+
+  .hole-wrap { position: relative; }
+  .hole {
+    position: sticky; top: 12vh; width: 100%; aspect-ratio: 1 / 1;
+    max-width: 460px; margin: 0 auto; display: grid; place-items: center;
+  }
+  .disk {
+    position: absolute; inset: -22%; border-radius: 50%;
+    background: conic-gradient(from 0deg, #ffffff, #9a9a9a, #2a2a2a, #d0d0d0, #6a6a6a, #ffffff);
+    filter: blur(16px); opacity: .55;
+    -webkit-mask: radial-gradient(circle, transparent 34%, #000 44%, #000 66%, transparent 74%);
+    mask: radial-gradient(circle, transparent 34%, #000 44%, #000 66%, transparent 74%);
+    animation: spin 14s linear infinite;
+  }
+  .ring {
+    position: absolute; inset: 6%; border-radius: 50%;
+    border: 1px solid rgba(208, 208, 208, .5);
+    box-shadow: 0 0 60px 18px rgba(255, 255, 255, .07), inset 0 0 40px 10px rgba(255, 255, 255, .05);
+  }
+  .core {
+    position: absolute; inset: 12%; border-radius: 50%;
+    background: radial-gradient(circle, #000 0 52%, #0b0b0b 68%, rgba(0,0,0,.85) 82%, transparent 92%);
+  }
+  .hole.active .disk { animation-duration: 1.6s; opacity: .8; }
+  .hole.active .ring { box-shadow: 0 0 110px 40px rgba(255,255,255,.12), inset 0 0 60px 16px rgba(255,255,255,.08); }
+  .hole-note {
+    position: absolute; bottom: -6px; left: 0; right: 0; text-align: center;
+    color: var(--faint); font-size: 11px; letter-spacing: .18em; text-transform: uppercase;
+  }
+  @keyframes spin { to { transform: rotate(360deg); } }
+
+  .controls {
+    position: fixed; left: 0; right: 0; bottom: 0; z-index: 4;
+    display: flex; justify-content: center; gap: 14px; padding: 18px;
+    background: linear-gradient(to top, #000 55%, rgba(0,0,0,0));
+  }
+  button, .button {
+    font-family: var(--mono); font-size: 13px; letter-spacing: .18em;
+    text-transform: uppercase; color: var(--fg); background: #000;
+    border: 1px solid var(--line); padding: 14px 30px; cursor: pointer;
+    text-decoration: none; display: inline-block;
+    transition: background .25s ease, color .25s ease, opacity .3s ease;
+  }
+  button:hover, .button:hover { background: var(--line); color: #000; }
+  #back, #restore { display: none; }
+  body.gone #back, body.gone #restore { display: inline-block; }
+  body.gone #swallow { display: none; }
+
+  @media (max-width: 860px) {
+    .wrap { grid-template-columns: 1fr; gap: 24px; padding: 20px 20px 150px; }
+    .hole { max-width: 320px; top: 4vh; }
+    .bar { padding: 20px 20px 0; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .disk { animation: none; }
+    #content section { transition: opacity .4s ease; }
+  }
+</style>
+</head>
+<body>
+<canvas id="stars" aria-hidden="true"></canvas>
+
+<div class="bar">
+  <span>Adhiraj Tiwari</span>
+  <a href="https://github.com/adhirajdevtiwari">github.com/adhirajdevtiwari</a>
+</div>
+
+<div class="wrap">
+  <main id="content">
+    <section class="banner">
+      <img src="assets/banner.svg" alt="Adhiraj Tiwari" />
+    </section>
+
+    <section>
+      <h2>About me</h2>
+      <p>Hello there! I'm <strong>Adhiraj Tiwari</strong>, a B.Tech student at MAIT, Delhi. I build
+        full-stack apps and LLM-based tools, practise DSA, and send fixes to open-source projects.
+        Currently looking for SDE roles.</p>
+      <ul class="facts">
+        <li>B.Tech at MAIT, Delhi</li>
+        <li>Flipkart GRID semifinalist</li>
+        <li>2 hackathon wins, 2 runner-up finishes</li>
+        <li>500+ DSA problems solved</li>
+        <li><!-- pr-count:start -->
+8 open-source PRs merged
+<!-- pr-count:end --></li>
+      </ul>
+    </section>
+
+    <section>
+      <h2>Technologies</h2>
+      <div class="chips">
+        <span>Python</span><span>C++</span><span>C#</span><span>JavaScript</span>
+        <span>TypeScript</span><span>HTML5</span><span>CSS3</span><span>React</span>
+        <span>Next.js</span><span>Node.js</span><span>Express</span><span>MongoDB</span>
+        <span>PostgreSQL</span><span>Git</span><span>VS Code</span>
+      </div>
+    </section>
+
+    <section>
+      <h2>Statistics</h2>
+      <div class="cards">
+        <img src="assets/stats.svg" alt="GitHub stats" />
+        <img src="assets/streak.svg" alt="Contribution streak" />
+      </div>
+    </section>
+
+    <section class="graph">
+      <h2>Contributions</h2>
+      <img src="assets/activity.svg" alt="Contribution graph" />
+    </section>
+
+    <section>
+      <h2>Projects</h2>
+      <!-- projects:start -->
+<ul class="projects"><li><a href="https://github.com/adhirajdevtiwari/my-agent-builder">my-agent-builder</a><span class="meta">TypeScript</span></li></ul>
+<!-- projects:end -->
+    </section>
+
+    <section>
+      <h2>Open source: merged pull requests</h2>
+      <!-- pr-table:start -->
+<table class="prs"><thead><tr><th>Project</th><th>What I changed</th><th>PR</th></tr></thead><tbody></tbody></table>
+<!-- pr-table:end -->
+    </section>
+  </main>
+
+  <div class="hole-wrap">
+    <div class="hole" id="hole">
+      <div class="disk"></div>
+      <div class="ring"></div>
+      <div class="core"></div>
+      <div class="hole-note" id="hole-note">event horizon</div>
+    </div>
+  </div>
+</div>
+
+<div class="controls">
+  <button id="swallow" type="button">click me</button>
+  <a class="button" id="back" href="https://github.com/adhirajdevtiwari">back to my profile</a>
+  <button id="restore" type="button">bring it back</button>
+</div>
+
+<script>
+(function () {
+  var canvas = document.getElementById("stars");
+  var ctx = canvas.getContext("2d");
+  var content = document.getElementById("content");
+  var hole = document.getElementById("hole");
+  var note = document.getElementById("hole-note");
+  var button = document.getElementById("swallow");
+  var restore = document.getElementById("restore");
+  var reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  var stars = [];
+  var pulled = false;
+
+  function size() {
+    var dpr = Math.min(window.devicePixelRatio || 1, 2);
+    canvas.width = window.innerWidth * dpr;
+    canvas.height = window.innerHeight * dpr;
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+  }
+
+  function seed() {
+    stars = [];
+    var count = Math.round((window.innerWidth * window.innerHeight) / 9000);
+    for (var i = 0; i < count; i++) {
+      stars.push({
+        x: Math.random() * window.innerWidth,
+        y: Math.random() * window.innerHeight,
+        r: Math.random() * 1.4 + 0.25,
+        a: Math.random() * 0.7 + 0.15,
+        drift: Math.random() * 0.25 + 0.05
+      });
+    }
+  }
+
+  function holeCenter() {
+    var box = hole.getBoundingClientRect();
+    return { x: box.left + box.width / 2, y: box.top + box.height / 2, r: box.width / 2 };
+  }
+
+  function frame() {
+    var center = holeCenter();
+    ctx.clearRect(0, 0, window.innerWidth, window.innerHeight);
+    for (var i = 0; i < stars.length; i++) {
+      var s = stars[i];
+      if (pulled) {
+        var dx = center.x - s.x;
+        var dy = center.y - s.y;
+        var d = Math.sqrt(dx * dx + dy * dy) || 1;
+        var pull = 900 / (d + 60);
+        s.x += (dx / d) * pull;
+        s.y += (dy / d) * pull;
+        if (d < center.r * 0.55) {
+          s.x = Math.random() * window.innerWidth;
+          s.y = Math.random() * window.innerHeight;
+        }
+      } else {
+        s.y += s.drift;
+        if (s.y > window.innerHeight) { s.y = 0; s.x = Math.random() * window.innerWidth; }
+      }
+      ctx.beginPath();
+      ctx.fillStyle = "rgba(255,255,255," + s.a + ")";
+      ctx.arc(s.x, s.y, s.r, 0, Math.PI * 2);
+      ctx.fill();
+    }
+    window.requestAnimationFrame(frame);
+  }
+
+  function swallow() {
+    var center = holeCenter();
+    var blocks = content.querySelectorAll("section");
+    hole.classList.add("active");
+    pulled = true;
+    note.textContent = "swallowing";
+    for (var i = 0; i < blocks.length; i++) {
+      var box = blocks[i].getBoundingClientRect();
+      var dx = center.x - (box.left + box.width / 2);
+      var dy = center.y - (box.top + box.height / 2);
+      var spin = (i % 2 ? -1 : 1) * (240 + i * 30);
+      blocks[i].style.transitionDelay = (i * 0.12) + "s";
+      blocks[i].style.transform = "translate(" + dx + "px," + dy + "px) rotate(" + spin + "deg) scale(0.03)";
+      blocks[i].style.opacity = "0";
+      blocks[i].style.filter = "blur(6px)";
+    }
+    window.setTimeout(function () {
+      document.body.classList.add("gone");
+      note.textContent = "nothing escapes";
+    }, reduce ? 400 : 900 + blocks.length * 120 + 900);
+  }
+
+  function bringBack() {
+    var blocks = content.querySelectorAll("section");
+    document.body.classList.remove("gone");
+    hole.classList.remove("active");
+    pulled = false;
+    note.textContent = "event horizon";
+    for (var i = 0; i < blocks.length; i++) {
+      blocks[i].style.transitionDelay = (i * 0.05) + "s";
+      blocks[i].style.transform = "none";
+      blocks[i].style.opacity = "1";
+      blocks[i].style.filter = "none";
+    }
+  }
+
+  button.addEventListener("click", swallow);
+  restore.addEventListener("click", bringBack);
+  window.addEventListener("resize", function () { size(); seed(); });
+
+  size();
+  seed();
+  frame();
+})();
+</script>
+</body>
+</html>
