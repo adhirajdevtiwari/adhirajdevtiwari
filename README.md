@@ -64,9 +64,9 @@ Flipkart GRID semifinalist<br/>
 
 <h2 align="center">Open source: merged pull requests</h2>
 
+<!-- pr-table:start -->
 | Project | What I changed | PR |
 |---|---|---|
-<!-- pr-table:start -->
 | [win-dev-doctor](https://github.com/reillywalter/win-dev-doctor) | feat(check): add oxlint availability check | [#312](https://github.com/reillywalter/win-dev-doctor/pull/312) |
 | [win-dev-doctor](https://github.com/reillywalter/win-dev-doctor) | feat(checks): add dust availability check | [#305](https://github.com/reillywalter/win-dev-doctor/pull/305) |
 | [SNAGLINE](https://github.com/Under-Research-Labs/SNAGLINE) | fix(meltdown): reject non-integer and non-numeric explicit knobs | [#931](https://github.com/Under-Research-Labs/SNAGLINE/pull/931) |
