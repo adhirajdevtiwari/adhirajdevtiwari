@@ -124,49 +124,25 @@ def fetch_merged_pulls() -> list[dict]:
     return pulls
 
 
-def fetch_extras() -> dict:
-    """This year's commits and issues, and the repositories contributed to.
+def fetch_extra_counts() -> dict:
+    """Commits this year and issues authored, from the same search endpoint as the pull requests.
 
-    Best effort: a schema change or a rate limit leaves the cards at zero instead of failing the refresh.
+    Best effort: a rate limit or an API change leaves those rows off the card instead of
+    publishing a wrong number or failing the refresh.
     """
-    now = datetime.now(timezone.utc)
-    query = """
-    query ($login: String!, $from: DateTime!, $to: DateTime!) {
-      user(login: $login) {
-        year: contributionsCollection(from: $from, to: $to) {
-          totalCommitContributions
-          totalIssueContributions
-        }
-        contributionsCollection {
-          repositoriesContributedTo(first: 1, includeUserRepositories: true) { totalCount }
-        }
-      }
+    year = datetime.now(timezone.utc).year
+    queries = {
+        "commits": f"author%3A{LOGIN}+committer-date%3A{year}-01-01..{year}-12-31",
+        "issues": f"author%3A{LOGIN}+type%3Aissue",
     }
-    """
-    try:
-        data = _request(
-            f"{API}/graphql",
-            method="POST",
-            payload={
-                "query": query,
-                "variables": {
-                    "login": LOGIN,
-                    "from": f"{now.year}-01-01T00:00:00Z",
-                    "to": now.strftime("%Y-%m-%dT%H:%M:%SZ"),
-                },
-            },
-        )
-        user = data["data"]["user"]
-        return {
-            "commits": int(user["year"]["totalCommitContributions"]),
-            "issues": int(user["year"]["totalIssueContributions"]),
-            "contributedTo": int(
-                user["contributionsCollection"]["repositoriesContributedTo"]["totalCount"]
-            ),
-        }
-    except Exception as exc:  # pragma: no cover - network path
-        print(f"extra stats unavailable: {exc}", file=sys.stderr)
-        return {}
+    counts: dict[str, int] = {}
+    for key, query in queries.items():
+        try:
+            result = _request(f"{API}/search/{key}?q={query}&per_page=1")
+            counts[key] = int(result.get("total_count", 0))
+        except (SystemExit, Exception) as exc:  # pragma: no cover - network path
+            print(f"{key} count unavailable: {exc}", file=sys.stderr)
+    return counts
 
 
 # ------------------------------------------------------------------------- data
@@ -335,9 +311,20 @@ ICONS = {
 ROW_ICONS = ["star", "commits", "prs", "issues", "repos"]
 
 
+def stats_rows(stars: int, merged: int, extras: dict) -> list[tuple[str, str]]:
+    """The card's rows: only the figures the refresh actually read are shown."""
+    rows = [("Total Stars Earned", str(stars))]
+    if "commits" in extras:
+        rows.append((f"Total Commits ({datetime.now(timezone.utc).year})", str(extras["commits"])))
+    rows.append(("Total PRs", str(merged)))
+    if "issues" in extras:
+        rows.append(("Total Issues", str(extras["issues"])))
+    return rows
+
+
 def rank_letter(contributions: int) -> str:
     """The letter in the rank ring: a fixed ladder over the year's contributions."""
-    for threshold, letter in ((1200, "S"), (700, "A"), (400, "B+"), (250, "B"), (120, "C+"), (60, "C"), (20, "D+")):
+    for threshold, letter in ((1000, "S"), (600, "A"), (300, "B+"), (200, "B"), (100, "C"), (50, "D+"), (20, "D")):
         if contributions >= threshold:
             return letter
     return "D"
@@ -645,7 +632,7 @@ def main() -> int:
         profile["contributionsCollection"]["contributionCalendar"]["totalContributions"]
     )
     (current, current_start, current_end), (longest, longest_start, longest_end) = streak_windows(days)
-    extras = fetch_extras()
+    extras = fetch_extra_counts()
     merged = len(pulls)
     first_day = days[0][0] if days else datetime.now(timezone.utc).date()
 
@@ -669,15 +656,7 @@ def main() -> int:
             ],
         ),
         "assets/stats-card.svg": stats_card_svg(
-            [
-                ("Total Stars Earned", str(stars)),
-                (f"Total Commits ({datetime.now(timezone.utc).year})", str(extras.get("commits", 0))),
-                ("Total PRs", str(merged)),
-                ("Total Issues", str(extras.get("issues", 0))),
-                ("Contributed to (last year)", str(extras.get("contributedTo", 0))),
-            ],
-            rank_letter(contributions),
-            contributions,
+            stats_rows(stars, merged, extras), rank_letter(contributions), contributions
         ),
         "assets/streak-card.svg": streak_card_svg(
             str(contributions),
