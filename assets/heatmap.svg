@@ -368,6 +368,7 @@
 <rect x="675.5" y="20.0" width="9" height="9" rx="2" fill="#d0d0d0"/>
 <rect x="675.5" y="32.0" width="9" height="9" rx="2" fill="#8f8f8f"/>
 <rect x="675.5" y="44.0" width="9" height="9" rx="2" fill="#d0d0d0"/>
+<rect x="675.5" y="56.0" width="9" height="9" rx="2" fill="#151515"/>
 <text x="39.5" y="105" font-family="monospace" font-size="8" fill="#888888">Less</text>
 <rect x="65.5" y="98" width="9" height="9" rx="2" fill="#151515"/>
 <rect x="77.5" y="98" width="9" height="9" rx="2" fill="#3a3a3a"/>
