@@ -9,6 +9,6 @@
 <text x="32" y="82" font-family="monospace" font-size="8.5" fill="#aaaaaa">Total PRs:</text><text x="200" y="82" text-anchor="end" font-family="monospace" font-size="8.5" fill="#ffffff">15</text>
 <g transform="translate(16 91)" fill="none" stroke="#aaaaaa" stroke-width="1.1" stroke-linejoin="round" stroke-linecap="round" color="#aaaaaa"><circle cx="5" cy="5" r="4.2"/><path d="M5 4.2v3.1"/><circle cx="5" cy="2.6" r="0.55" fill="currentColor"/></g>
 <text x="32" y="99" font-family="monospace" font-size="8.5" fill="#aaaaaa">Total Issues:</text><text x="200" y="99" text-anchor="end" font-family="monospace" font-size="8.5" fill="#ffffff">1</text>
-<circle cx="300" cy="70" r="37" fill="none" stroke="#2a2a2a" stroke-width="8"/><circle cx="300" cy="70" r="37" fill="none" stroke="#ffffff" stroke-width="8" stroke-linecap="round" stroke-dasharray="51.0 181.5" transform="rotate(-90 300 70)"/>
+<circle cx="300" cy="70" r="37" fill="none" stroke="#2a2a2a" stroke-width="8"/><circle cx="300" cy="70" r="37" fill="none" stroke="#ffffff" stroke-width="8" stroke-linecap="round" stroke-dasharray="53.0 179.5" transform="rotate(-90 300 70)"/>
 <text x="300" y="76" text-anchor="middle" font-family="monospace" font-size="17" font-weight="700" fill="#ffffff">C</text>
 </svg>
