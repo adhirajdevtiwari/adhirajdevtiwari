@@ -32,7 +32,7 @@ Flipkart GRID semifinalist<br/>
 2 hackathon wins, 2 runner-up finishes<br/>
 500+ DSA problems solved<br/>
 <!-- pr-count:start -->
-15 open-source PRs merged
+16 open-source PRs merged
 <!-- pr-count:end -->
 </p>
 
@@ -67,6 +67,7 @@ Flipkart GRID semifinalist<br/>
 <!-- pr-table:start -->
 | Project | What I changed | PR |
 |---|---|---|
+| [pi-lens](https://github.com/apmantza/pi-lens) | fix(config): log only the file for a keyed config subject (#6005) | [#6141](https://github.com/apmantza/pi-lens/pull/6141) |
 | [velloo](https://github.com/velloo-design/velloo) | fix(cli): say that --to takes a file path | [#268](https://github.com/velloo-design/velloo/pull/268) |
 | [win-dev-doctor](https://github.com/reillywalter/win-dev-doctor) | feat(check): add oxlint availability check | [#312](https://github.com/reillywalter/win-dev-doctor/pull/312) |
 | [win-dev-doctor](https://github.com/reillywalter/win-dev-doctor) | feat(checks): add dust availability check | [#305](https://github.com/reillywalter/win-dev-doctor/pull/305) |
@@ -74,7 +75,6 @@ Flipkart GRID semifinalist<br/>
 | [win-dev-doctor](https://github.com/reillywalter/win-dev-doctor) | feat(checks): add Biome availability checkAdd biome check | [#302](https://github.com/reillywalter/win-dev-doctor/pull/302) |
 | [win-dev-doctor](https://github.com/reillywalter/win-dev-doctor) | feat(check): add sqlite3 CLI availability check | [#164](https://github.com/reillywalter/win-dev-doctor/pull/164) |
 | [simple-invoicing-free-gst-billing-software](https://github.com/nikhilb2/simple-invoicing-free-gst-billing-software) | fix(backend): refuse an empty password when updating an SMTP configuration | [#1458](https://github.com/nikhilb2/simple-invoicing-free-gst-billing-software/pull/1458) |
-| [reefglass-aquarium](https://github.com/opethlike/reefglass-aquarium) | Normalize em dashes and nonbreaking hyphens in animal search (closes #54) | [#75](https://github.com/opethlike/reefglass-aquarium/pull/75) |
 <!-- pr-table:end -->
 
 <h2 align="center">Statistics</h2>
