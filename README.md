@@ -95,11 +95,11 @@ Flipkart GRID semifinalist<br/>
 <h2 align="center">Projects</h2>
 
 <!-- projects:start -->
+- **[bubu-dudu](https://github.com/adhirajdevtiwari/bubu-dudu)** (JavaScript) - A two-player 3D game with Bubu and Dudu, with proximity voice chat.
+- **[booger-todo](https://github.com/adhirajdevtiwari/booger-todo)** (JavaScript) - A two-player 3D game featuring Booger and Todo.
+- **[handoff](https://github.com/adhirajdevtiwari/handoff)** (CSS) - Student marketplace prototype for MAIT.
+- **[sky-at-birth](https://github.com/adhirajdevtiwari/sky-at-birth)** (JavaScript) - The sky at a birth moment, read the way a panchanga reads it: the astronomy, the classical classifications, and the arithmetic behind every name.
 - **[Audit_Edoofa](https://github.com/adhirajdevtiwari/Audit_Edoofa)** (TypeScript) - Audits exported WhatsApp chats into a findings report and Google Sheet (Next.js, TypeScript)
 - **[my-agent-builder](https://github.com/adhirajdevtiwari/my-agent-builder)** (TypeScript) - Next.js starter with Clerk sign-in, route protection and Convex user records
-- **[Self_driving-Car](https://github.com/adhirajdevtiwari/Self_driving-Car)** (JavaScript) - Canvas car simulation with steering, headlights and ray-cast sensors (JavaScript)
-- **[Korean-McKinley-and-Rice-Drive-](https://github.com/adhirajdevtiwari/Korean-McKinley-and-Rice-Drive-)** (Python) - Korean McKinley and Rice Drive  Hackathon code
-- **[MeetingMind-AI](https://github.com/adhirajdevtiwari/MeetingMind-AI)** (Python) - CLI that transcribes YouTube links or local audio/video with Whisper (Python)
-- **[Simple_MCP_tool](https://github.com/adhirajdevtiwari/Simple_MCP_tool)** (JavaScript)
 <!-- projects:end -->
 
