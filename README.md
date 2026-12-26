@@ -95,11 +95,11 @@ Flipkart GRID semifinalist<br/>
 <h2 align="center">Projects</h2>
 
 <!-- projects:start -->
+- **[application-wall](https://github.com/adhirajdevtiwari/application-wall)** (Python) - A terminal wall that lays one brick for every job application you send.
 - **[qr-card](https://github.com/adhirajdevtiwari/qr-card)** (HTML) - A QR card reader: the page lives inside the code, works offline
 - **[terminal-brainrot](https://github.com/adhirajdevtiwari/terminal-brainrot)** (Python) - Play a video as coloured ASCII art in the corner of your terminal, on a loop, while you use the rest of it.
 - **[pdf-parser-index](https://github.com/adhirajdevtiwari/pdf-parser-index)** (Python) - Five free, CPU-only PDF parsers on the same pinned corpus, measured every 15 days.
 - **[napkin](https://github.com/adhirajdevtiwari/napkin)** (TypeScript) - Capacity calculator for system design rounds: peak QPS, storage, egress, and the load band.
 - **[bubu-dudu](https://github.com/adhirajdevtiwari/bubu-dudu)** (JavaScript) - A two-player 3D game with Bubu and Dudu, with proximity voice chat.
-- **[booger-todo](https://github.com/adhirajdevtiwari/booger-todo)** (JavaScript) - A two-player 3D game featuring Booger and Todo.
 <!-- projects:end -->
 

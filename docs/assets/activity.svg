@@ -7,46 +7,46 @@
 <line x1="55.0" x2="865.0" y1="118.0" y2="118.0" stroke="#2a2a2a"/><text x="46" y="122.0" text-anchor="end" font-size="10" fill="#aaaaaa" font-family="monospace">30</text>
 <line x1="55.0" x2="865.0" y1="84.0" y2="84.0" stroke="#2a2a2a"/><text x="46" y="88.0" text-anchor="end" font-size="10" fill="#aaaaaa" font-family="monospace">40</text>
 <line x1="55.0" x2="865.0" y1="50.0" y2="50.0" stroke="#2a2a2a"/><text x="46" y="54.0" text-anchor="end" font-size="10" fill="#aaaaaa" font-family="monospace">50</text>
-<polygon points="55.0,220.0 55.0,213.2 82.9,213.2 110.9,216.6 138.8,209.8 166.7,213.2 194.7,213.2 222.6,196.2 250.5,203.0 278.4,209.8 306.4,209.8 334.3,206.4 362.2,196.2 390.2,152.0 418.1,192.8 446.0,114.6 474.0,220.0 501.9,175.8 529.8,213.2 557.8,189.4 585.7,145.2 613.6,189.4 641.6,216.6 669.5,196.2 697.4,209.8 725.3,220.0 753.3,216.6 781.2,220.0 809.1,199.6 837.1,189.4 865.0,192.8 865.0,220.0" fill="#ffffff" fill-opacity="0.08"/><polyline points="55.0,213.2 82.9,213.2 110.9,216.6 138.8,209.8 166.7,213.2 194.7,213.2 222.6,196.2 250.5,203.0 278.4,209.8 306.4,209.8 334.3,206.4 362.2,196.2 390.2,152.0 418.1,192.8 446.0,114.6 474.0,220.0 501.9,175.8 529.8,213.2 557.8,189.4 585.7,145.2 613.6,189.4 641.6,216.6 669.5,196.2 697.4,209.8 725.3,220.0 753.3,216.6 781.2,220.0 809.1,199.6 837.1,189.4 865.0,192.8" fill="none" stroke="#ffffff" stroke-width="2.5"/>
+<polygon points="55.0,220.0 55.0,213.2 82.9,216.6 110.9,209.8 138.8,213.2 166.7,213.2 194.7,196.2 222.6,203.0 250.5,209.8 278.4,209.8 306.4,206.4 334.3,196.2 362.2,152.0 390.2,192.8 418.1,114.6 446.0,220.0 474.0,175.8 501.9,213.2 529.8,189.4 557.8,145.2 585.7,189.4 613.6,216.6 641.6,196.2 669.5,209.8 697.4,220.0 725.3,216.6 753.3,220.0 781.2,199.6 809.1,189.4 837.1,179.2 865.0,220.0 865.0,220.0" fill="#ffffff" fill-opacity="0.08"/><polyline points="55.0,213.2 82.9,216.6 110.9,209.8 138.8,213.2 166.7,213.2 194.7,196.2 222.6,203.0 250.5,209.8 278.4,209.8 306.4,206.4 334.3,196.2 362.2,152.0 390.2,192.8 418.1,114.6 446.0,220.0 474.0,175.8 501.9,213.2 529.8,189.4 557.8,145.2 585.7,189.4 613.6,216.6 641.6,196.2 669.5,209.8 697.4,220.0 725.3,216.6 753.3,220.0 781.2,199.6 809.1,189.4 837.1,179.2 865.0,220.0" fill="none" stroke="#ffffff" stroke-width="2.5"/>
 <circle cx="55.0" cy="213.2" r="2.8" fill="#ffffff"/>
-<circle cx="82.9" cy="213.2" r="2.8" fill="#ffffff"/>
-<circle cx="110.9" cy="216.6" r="2.8" fill="#ffffff"/>
-<circle cx="138.8" cy="209.8" r="2.8" fill="#ffffff"/>
+<circle cx="82.9" cy="216.6" r="2.8" fill="#ffffff"/>
+<circle cx="110.9" cy="209.8" r="2.8" fill="#ffffff"/>
+<circle cx="138.8" cy="213.2" r="2.8" fill="#ffffff"/>
 <circle cx="166.7" cy="213.2" r="2.8" fill="#ffffff"/>
-<circle cx="194.7" cy="213.2" r="2.8" fill="#ffffff"/>
-<circle cx="222.6" cy="196.2" r="2.8" fill="#ffffff"/>
-<circle cx="250.5" cy="203.0" r="2.8" fill="#ffffff"/>
+<circle cx="194.7" cy="196.2" r="2.8" fill="#ffffff"/>
+<circle cx="222.6" cy="203.0" r="2.8" fill="#ffffff"/>
+<circle cx="250.5" cy="209.8" r="2.8" fill="#ffffff"/>
 <circle cx="278.4" cy="209.8" r="2.8" fill="#ffffff"/>
-<circle cx="306.4" cy="209.8" r="2.8" fill="#ffffff"/>
-<circle cx="334.3" cy="206.4" r="2.8" fill="#ffffff"/>
-<circle cx="362.2" cy="196.2" r="2.8" fill="#ffffff"/>
-<circle cx="390.2" cy="152.0" r="2.8" fill="#ffffff"/>
-<circle cx="418.1" cy="192.8" r="2.8" fill="#ffffff"/>
-<circle cx="446.0" cy="114.6" r="2.8" fill="#ffffff"/>
-<circle cx="474.0" cy="220.0" r="2.8" fill="#ffffff"/>
-<circle cx="501.9" cy="175.8" r="2.8" fill="#ffffff"/>
-<circle cx="529.8" cy="213.2" r="2.8" fill="#ffffff"/>
-<circle cx="557.8" cy="189.4" r="2.8" fill="#ffffff"/>
-<circle cx="585.7" cy="145.2" r="2.8" fill="#ffffff"/>
-<circle cx="613.6" cy="189.4" r="2.8" fill="#ffffff"/>
-<circle cx="641.6" cy="216.6" r="2.8" fill="#ffffff"/>
-<circle cx="669.5" cy="196.2" r="2.8" fill="#ffffff"/>
-<circle cx="697.4" cy="209.8" r="2.8" fill="#ffffff"/>
-<circle cx="725.3" cy="220.0" r="2.8" fill="#ffffff"/>
-<circle cx="753.3" cy="216.6" r="2.8" fill="#ffffff"/>
-<circle cx="781.2" cy="220.0" r="2.8" fill="#ffffff"/>
-<circle cx="809.1" cy="199.6" r="2.8" fill="#ffffff"/>
-<circle cx="837.1" cy="189.4" r="2.8" fill="#ffffff"/>
-<circle cx="865.0" cy="192.8" r="2.8" fill="#ffffff"/>
-<text x="55.0" y="242" text-anchor="middle" font-size="9" fill="#aaaaaa" font-family="monospace">26</text>
-<text x="138.8" y="242" text-anchor="middle" font-size="9" fill="#aaaaaa" font-family="monospace">29</text>
-<text x="222.6" y="242" text-anchor="middle" font-size="9" fill="#aaaaaa" font-family="monospace">02</text>
-<text x="306.4" y="242" text-anchor="middle" font-size="9" fill="#aaaaaa" font-family="monospace">05</text>
-<text x="390.2" y="242" text-anchor="middle" font-size="9" fill="#aaaaaa" font-family="monospace">08</text>
-<text x="474.0" y="242" text-anchor="middle" font-size="9" fill="#aaaaaa" font-family="monospace">11</text>
-<text x="557.8" y="242" text-anchor="middle" font-size="9" fill="#aaaaaa" font-family="monospace">14</text>
-<text x="641.6" y="242" text-anchor="middle" font-size="9" fill="#aaaaaa" font-family="monospace">17</text>
-<text x="725.3" y="242" text-anchor="middle" font-size="9" fill="#aaaaaa" font-family="monospace">20</text>
-<text x="809.1" y="242" text-anchor="middle" font-size="9" fill="#aaaaaa" font-family="monospace">23</text>
-<text x="450" y="256" text-anchor="middle" font-size="9" fill="#888888" font-family="monospace">Days (last 30, to Dec 25)</text>
+<circle cx="306.4" cy="206.4" r="2.8" fill="#ffffff"/>
+<circle cx="334.3" cy="196.2" r="2.8" fill="#ffffff"/>
+<circle cx="362.2" cy="152.0" r="2.8" fill="#ffffff"/>
+<circle cx="390.2" cy="192.8" r="2.8" fill="#ffffff"/>
+<circle cx="418.1" cy="114.6" r="2.8" fill="#ffffff"/>
+<circle cx="446.0" cy="220.0" r="2.8" fill="#ffffff"/>
+<circle cx="474.0" cy="175.8" r="2.8" fill="#ffffff"/>
+<circle cx="501.9" cy="213.2" r="2.8" fill="#ffffff"/>
+<circle cx="529.8" cy="189.4" r="2.8" fill="#ffffff"/>
+<circle cx="557.8" cy="145.2" r="2.8" fill="#ffffff"/>
+<circle cx="585.7" cy="189.4" r="2.8" fill="#ffffff"/>
+<circle cx="613.6" cy="216.6" r="2.8" fill="#ffffff"/>
+<circle cx="641.6" cy="196.2" r="2.8" fill="#ffffff"/>
+<circle cx="669.5" cy="209.8" r="2.8" fill="#ffffff"/>
+<circle cx="697.4" cy="220.0" r="2.8" fill="#ffffff"/>
+<circle cx="725.3" cy="216.6" r="2.8" fill="#ffffff"/>
+<circle cx="753.3" cy="220.0" r="2.8" fill="#ffffff"/>
+<circle cx="781.2" cy="199.6" r="2.8" fill="#ffffff"/>
+<circle cx="809.1" cy="189.4" r="2.8" fill="#ffffff"/>
+<circle cx="837.1" cy="179.2" r="2.8" fill="#ffffff"/>
+<circle cx="865.0" cy="220.0" r="2.8" fill="#ffffff"/>
+<text x="55.0" y="242" text-anchor="middle" font-size="9" fill="#aaaaaa" font-family="monospace">27</text>
+<text x="138.8" y="242" text-anchor="middle" font-size="9" fill="#aaaaaa" font-family="monospace">30</text>
+<text x="222.6" y="242" text-anchor="middle" font-size="9" fill="#aaaaaa" font-family="monospace">03</text>
+<text x="306.4" y="242" text-anchor="middle" font-size="9" fill="#aaaaaa" font-family="monospace">06</text>
+<text x="390.2" y="242" text-anchor="middle" font-size="9" fill="#aaaaaa" font-family="monospace">09</text>
+<text x="474.0" y="242" text-anchor="middle" font-size="9" fill="#aaaaaa" font-family="monospace">12</text>
+<text x="557.8" y="242" text-anchor="middle" font-size="9" fill="#aaaaaa" font-family="monospace">15</text>
+<text x="641.6" y="242" text-anchor="middle" font-size="9" fill="#aaaaaa" font-family="monospace">18</text>
+<text x="725.3" y="242" text-anchor="middle" font-size="9" fill="#aaaaaa" font-family="monospace">21</text>
+<text x="809.1" y="242" text-anchor="middle" font-size="9" fill="#aaaaaa" font-family="monospace">24</text>
+<text x="450" y="256" text-anchor="middle" font-size="9" fill="#888888" font-family="monospace">Days (last 30, to Dec 26)</text>
 </svg>
