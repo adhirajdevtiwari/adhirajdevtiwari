@@ -95,11 +95,11 @@ Flipkart GRID semifinalist<br/>
 <h2 align="center">Projects</h2>
 
 <!-- projects:start -->
+- **[pdf-parser-index](https://github.com/adhirajdevtiwari/pdf-parser-index)** (Python) - Five free, CPU-only PDF parsers on the same pinned corpus, measured every 15 days.
 - **[tickloop](https://github.com/adhirajdevtiwari/tickloop)** (Python) - A small scheduler that keeps long-lived agents on a tick loop: durable goals, interval and deadline wake-ups, persistent memory, and a guard against repeating work.
 - **[simplify-money-gold-agent](https://github.com/adhirajdevtiwari/simplify-money-gold-agent)** (Python) - Simplify Money gold agent submission
 - **[application-wall](https://github.com/adhirajdevtiwari/application-wall)** (Python) - A terminal wall that lays one brick for every job application you send.
 - **[qr-card](https://github.com/adhirajdevtiwari/qr-card)** (HTML) - A QR card reader: the page lives inside the code, works offline
 - **[terminal-brainrot](https://github.com/adhirajdevtiwari/terminal-brainrot)** (Python) - Play a video as coloured ASCII art in the corner of your terminal, on a loop, while you use the rest of it.
-- **[pdf-parser-index](https://github.com/adhirajdevtiwari/pdf-parser-index)** (Python) - Five free, CPU-only PDF parsers on the same pinned corpus, measured every 15 days.
 <!-- projects:end -->
 
